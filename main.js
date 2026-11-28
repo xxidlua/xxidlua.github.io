@@ -9,7 +9,7 @@ addEventListener('pointermove',e=>{for(const p of pupils){const r=p.ownerSVGElem
 /* ---------- sound ---------- */
 let AC=null;const buf={};
 const b64ab=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
-async function initAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
+async function initAudio(c){try{AC=c||new (window.AudioContext||window.webkitAudioContext)();await AC.resume();
   await Promise.all(Object.entries(window.SND||{}).map(async([k,v])=>{try{buf[k]=await AC.decodeAudioData(b64ab(v))}catch(e){}}))}catch(e){AC=null}}
 function play(k,{vol=1,rate=1,loop=false}={}){if(!AC||!buf[k])return null;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf[k];s.playbackRate.value=rate;s.loop=loop;g.gain.value=vol;s.connect(g).connect(AC.destination);s.start();return {s,g}}
 window.__play=(k,o)=>play(k,o);
@@ -53,7 +53,14 @@ let bgm=null;function startMusic(){const a=$('#bgm');if(!a)return;try{if(AC){sta
   a.play().catch(()=>{});const g=bgm.g.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(0,AC.currentTime);g.linearRampToValueAtTime(.32,AC.currentTime+7)}else{a.volume=.3;a.play().catch(()=>{})}}catch(e){}}
 // arriving from the portfolio: no intro, the frame is already lit; sound wakes on the first touch
 if(location.hash==='#enter'){phase='main';hero.style.transition='none';stage.classList.add('open');dark.style.transition='none';dark.style.opacity=0;$('.type').classList.add('gone');document.documentElement.classList.add('now');document.body.classList.add('lit');
-  const wake=async()=>{removeEventListener('pointerdown',wake);if(!AC){await initAudio();startMusic()}};addEventListener('pointerdown',wake)}
+  // the click on the chart counts as the visitor's gesture in most browsers, so try to start straight away;
+  // where the browser still wants a gesture on this page, any touch, click or key wakes it.
+  const EV=['pointerdown','pointerup','touchend','click','keydown'];let waking=false;
+  const off=()=>EV.forEach(e=>removeEventListener(e,wake,true));
+  async function wake(){if(waking||AC)return;waking=true;off();await initAudio();if(AC)startMusic();else{waking=false;EV.forEach(e=>addEventListener(e,wake,true))}}
+  EV.forEach(e=>addEventListener(e,wake,true));
+  (async()=>{try{const c=new (window.AudioContext||window.webkitAudioContext)();c.resume().catch(()=>{});await new Promise(r=>setTimeout(r,300));
+    if(c.state==='running'&&!waking&&!AC){waking=true;off();await initAudio(c);if(AC)startMusic()}else if(c.state!=='running')c.close().catch(()=>{})}catch(e){}})()}
 function onAct(){if(phase==='main')return;if(phase==='typing'){skipType=true;return}if(phase==='gate')enter();else if(phase==='await-lights')lightsOn()}
 let lastAct=0;const act=e=>{const t=performance.now();if(t-lastAct<450)return;lastAct=t;onAct()};addEventListener('pointerup',act);addEventListener('touchend',act,{passive:true});addEventListener('click',act);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}});
 // test hooks
