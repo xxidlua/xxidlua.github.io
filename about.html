@@ -154,8 +154,8 @@ function drawName(t) {
 
 /* ---------- butterflies and stars, in the same dots ---------- */
 const sky = $('sky'), sx = sky.getContext('2d'); let SW = 0, SH = 0;
-const WING = []; (function () { const lobe = (cx, cy, rx, ry, rot, n, o) => { for (let k = 0; k < n; k++) { const an = hash(k + o) * 6.283, edge = hash(k + o + .37) < .45, rr = edge ? .93 + hash(k + o + .6) * .07 : Math.sqrt(hash(k + o + .6)) * .9, ex = Math.cos(an) * rx * rr, ey = Math.sin(an) * ry * rr, c = Math.cos(rot), q = Math.sin(rot); WING.push([cx + ex * c - ey * q, cy + ex * q + ey * c, edge ? 1 : hash(k + o + .8) * .6]); } }; lobe(.56, -.4, .56, .36, -.62, 120, 100); lobe(.38, .34, .34, .27, .5, 70, 300); })();
-const FLY = [0, 1, 2].map(i => ({ x: hash(i + 20), y: .25 + hash(i + 30) * .5, a: hash(i + 40) * 6.28, s: 30 + i * 9, ph: i * 2.1, sp: 26 + i * 7, c: ['#b9a3d6', '#e8e1d5', '#8a89c4'][i] }));
+const WING = []; (function () { const lobe = (cx, cy, rx, ry, rot, n, o) => { for (let k = 0; k < n; k++) { const an = hash(k + o) * 6.283, edge = hash(k + o + .37) < .45, rr = edge ? .93 + hash(k + o + .6) * .07 : Math.sqrt(hash(k + o + .6)) * .9, ex = Math.cos(an) * rx * rr, ey = Math.sin(an) * ry * rr, c = Math.cos(rot), q = Math.sin(rot); WING.push([cx + ex * c - ey * q, cy + ex * q + ey * c, edge ? 1 : hash(k + o + .8) * .6]); } }; lobe(.56, -.4, .56, .36, -.62, 80, 100); lobe(.38, .34, .34, .27, .5, 46, 300); })();
+const FLY = [0, 1, 2].map(i => ({ x: hash(i + 20), y: .25 + hash(i + 30) * .5, a: hash(i + 40) * 6.28, s: 17 + i * 4, ph: i * 2.1, sp: 26 + i * 7, c: ['#b9a3d6', '#e8e1d5', '#8a89c4'][i] }));
 const STAR = Array.from({ length: 34 }, (_, i) => ({ x: hash(i + 50), y: hash(i + 60), s: 1 + hash(i + 70) * 2.6, ph: hash(i + 80) * 6.28, v: .5 + hash(i + 90) * 1.4, big: hash(i + 95) > .72 }));
 function sizeSky() { SW = innerWidth; SH = innerHeight; sky.width = SW * D; sky.height = SH * D; }
 function drawSky(t, dt) {
