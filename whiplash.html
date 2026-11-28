@@ -12,25 +12,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="whiplash/letters.jpg">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
 /*
-A stark white set, like the video: nothing on it but the chrome. The page moves the way the song does.
-  cut 1  the cover arrives in slices that snap into register, and the slices shear again whenever the scroll whips
-  cut 2  a real disc, in 3D: it spins in its clear tray, lifts out, turns over to show the rainbow side, and can be dragged
-  cut 3  the two stills
-  cut 4  the poster whips in, and its own wordmark runs past
-COLOUR: set white #FFFFFF, ink #050607, one red #E8112D for the single strobe frame.
+A stark white set, like the video: nothing on it but the chrome.
+Motion is kept to three places. The lettering arrives once, in slices that snap into register. The disc turns inside its case, and can be
+turned by hand. The poster's own wordmark drifts along the bottom. Everything else holds still.
+COLOUR: set white #FFFFFF, ink #050607, grey #77777C.
 TYPE: Pretendard for reading. The running word is the wordmark lifted from the poster itself.
 */
-:root{--bg:#fff;--ink:#050607;--dim:#77777c;--line:rgba(5,6,7,.18);--red:#e8112d;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+:root{--ink:#050607;--dim:#77777c;--line:rgba(5,6,7,.18);--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{font:400 14.5px/1.65 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;word-break:keep-all;transition:background-color .12s linear,color .12s linear}
+html{background:#fff}
+body{font:400 14.5px/1.65 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;word-break:keep-all}
 html[lang=en] .ko,html[lang=ko] .en{display:none!important}
 img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .corners{position:fixed;inset:0;z-index:25;pointer-events:none;color:#fff;mix-blend-mode:difference;font:500 15px/1.45 "Inter Tight",var(--sans);letter-spacing:.01em}
 .corner{position:absolute;pointer-events:auto}
 .tl{top:22px;left:25px}.tr{top:20px;right:27px;display:flex;align-items:center;gap:16px}.bl{bottom:22px;left:25px}.br{bottom:22px;right:27px}
@@ -38,59 +35,60 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .lang{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.lang:hover{text-decoration:underline;text-underline-offset:3px}
 .eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
 .eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
-#flash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0}
-h2{font:600 clamp(20px,1.7vw,25px)/1.25 var(--sans);letter-spacing:-.03em}
-.copy{max-width:24em}.copy p{margin-top:12px;color:var(--ink);opacity:.8}
+main{max-width:1560px;margin:0 auto;padding:0 var(--pad)}
+h2{font:600 clamp(19px,1.6vw,23px)/1.3 var(--sans);letter-spacing:-.03em}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);border-top:1px solid var(--ink);padding-top:14px;margin-top:clamp(22px,4vh,44px)}
+.note p{max-width:34em;opacity:.82}
 
-/* cut 1 */
-.intro{position:relative;height:100vh;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
-#cover{position:relative;top:-5vh;width:min(96vh,84vw);aspect-ratio:1440/1080;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000 12% 88%,#0000);mask:linear-gradient(#0000,#000 12% 88%,#0000)}
+/* 1 */
+.intro{position:relative;height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}
+.set{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;margin:0 calc(var(--pad)*-1)}
+#cover{position:relative;width:min(104vh,86vw);max-height:100%;aspect-ratio:1440/1080;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#0000,#000 14% 86%,#0000);mask:linear-gradient(#0000,#000 14% 86%,#0000)}
 #cover i{position:absolute;left:0;width:100%;background:url(whiplash/letters.jpg) 0 0/100% auto no-repeat;will-change:transform}
-.bar{position:absolute;left:var(--pad);right:var(--pad);bottom:64px;display:grid;grid-template-columns:1.3fr 1.2fr 1fr .5fr;gap:28px;border-top:1px solid var(--ink);padding-top:12px;font-size:13.5px;line-height:1.5;opacity:0;transform:translateY(12px);transition:opacity .7s ease .1s,transform .7s cubic-bezier(.16,1,.3,1) .1s}
+.bar{display:grid;grid-template-columns:2.1fr 1.3fr 1.3fr 1fr .5fr;gap:clamp(16px,2.4vw,40px);border-top:1px solid var(--ink);padding-top:14px;font-size:13.5px;line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
 .on .bar{opacity:1;transform:none}
 .bar dt{color:var(--dim);font-size:12.5px}
-.lead{position:absolute;left:var(--pad);bottom:calc(64px + 6.4em);width:min(19em,80vw);font-size:clamp(15px,1.25vw,18px);line-height:1.55;letter-spacing:-.02em;opacity:0;transition:opacity .8s ease .35s}
-.on .lead{opacity:1}
+.bar .lead{font-size:clamp(14.5px,1.15vw,16.5px);letter-spacing:-.015em;max-width:26em}
 
-/* cut 2 */
-.spin{height:420vh;position:relative}
-.spin .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
-#still{position:absolute;left:50%;top:46%;width:min(60vh,80vw);transform:translate(-50%,-50%);display:none}
-.nogl #gl{display:none}.nogl #still{display:block}
-.spin .copy{position:absolute;left:var(--pad);bottom:104px;pointer-events:none}
-.steps{position:absolute;right:var(--pad);bottom:104px;font:500 13px/1 "Inter Tight",var(--sans);display:flex;gap:16px;color:var(--dim);list-style:none}
-.steps .cur{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-/* cut 3 */
-.two{display:grid;grid-template-columns:minmax(0,min(52vw,78vh)) minmax(0,1fr);gap:clamp(30px,7vw,110px);align-items:end;padding:10vh var(--pad) 0;max-width:1500px;margin:0 auto}
-.two figure{margin:0;will-change:transform}.two img{outline:1px solid var(--line)}
-.two figcaption{margin-top:9px;font-size:12.5px;color:var(--dim)}
+/* 2 */
+.cd{padding-top:clamp(70px,14vh,150px)}
+#pkg{position:relative;width:min(78vh,100%,820px);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 26px 34px rgba(5,6,7,.26));touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#pkg:active{cursor:grabbing}
+#pkg>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the disc: centre 730,712 and radius 506 on the 1440 sheet */
+#disc,#sheen,#cre,#hi{left:15.56%;top:14.31%;width:70.28%;height:70.28%;border-radius:50%}
+#disc{background:url(whiplash/cd/label.webp) center/103% no-repeat,#cdcdcd;background-blend-mode:multiply;will-change:transform}
+#sheen{background:conic-gradient(from var(--a,0deg),#0000 0 4%,rgba(255,255,255,.9) 9%,rgba(120,200,255,.55) 12%,#0000 17% 30%,rgba(255,255,255,.55) 35%,#0000 40% 52%,rgba(255,255,255,.95) 58%,rgba(255,170,220,.5) 61.5%,rgba(160,255,190,.4) 64%,#0000 69% 84%,rgba(255,255,255,.5) 89%,#0000 94%);mix-blend-mode:screen;opacity:.55}
+#cre,#hi{overflow:hidden}#cre{mix-blend-mode:multiply}#hi{mix-blend-mode:screen;opacity:.6}
+#cre::before,#hi::before{content:"";position:absolute;left:-22.14%;top:-20.36%;width:142.29%;height:142.29%;background:url(whiplash/cd/crease.webp) 0 0/100% 100%}
+#hi::before{background-image:url(whiplash/cd/hi.webp)}
 
-/* cut 4 */
-.night-sec{position:relative;padding:22vh var(--pad) 0;overflow:hidden;overflow:clip}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46vw,64vh));gap:clamp(30px,7vw,110px);align-items:end;max-width:1500px;margin:0 auto}
-#poster{position:relative;z-index:2;box-shadow:24px 34px 70px rgba(5,6,7,.28);transform:translateX(70vw) rotate(16deg) skewX(-24deg);filter:blur(14px);opacity:0}
-.in #poster{transform:none;filter:none;opacity:1;transition:transform .85s cubic-bezier(.17,1.35,.3,1),filter .5s ease-out,opacity .2s linear}
-.in .in .fig{position:relative}
-#run{margin:14vh calc(var(--pad)*-1) 0;white-space:nowrap;display:flex;width:max-content;will-change:transform;mix-blend-mode:multiply}
-#run img{height:clamp(64px,13vw,200px);width:auto;margin-right:clamp(30px,5vw,90px);flex:none}
-.end{padding:12vh var(--pad) 96px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
+/* 3 */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start;padding-top:clamp(90px,18vh,190px)}
+.pair figure{margin:0}.pair .art img{outline:1px solid var(--line)}
+.pair .poster img{box-shadow:0 22px 50px rgba(5,6,7,.2)}
+.pair .note{grid-template-columns:1fr;gap:8px}
+.rise{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.rise.in{opacity:1;transform:none}.pair .poster.rise{transition-delay:.12s}
+
+.runw{overflow:hidden;margin:clamp(90px,16vh,170px) calc(var(--pad)*-1) 0}
+#run{display:flex;width:max-content;will-change:transform;mix-blend-mode:multiply}
+#run img{height:clamp(54px,11vw,170px);width:auto;margin-right:clamp(30px,5vw,90px);flex:none}
+.end{padding:clamp(50px,9vh,90px) 0 96px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
 .end a{color:var(--ink)}
 
 @media (max-width:900px){
-  .lead{bottom:calc(64px + 9.5em);width:auto;right:var(--pad);font-size:15px}
-  #cover{width:96vw;top:-16vh}
-  .bar{grid-template-columns:1fr 1fr;gap:10px 20px}
-  .stage{grid-template-columns:1fr}.stage .copy{order:2}.two{grid-template-columns:1fr}
+  .bar{grid-template-columns:1fr 1fr;gap:12px 20px}.bar .first{grid-column:1/-1}
+  #cover{width:104vw}
+  .note{grid-template-columns:1fr;gap:8px}
+  .pair{grid-template-columns:1fr;gap:70px}
 }
 @media (max-width:600px){
   body{position:relative}.corners{position:absolute;font-size:11.5px;letter-spacing:.03em}.tl{top:16px;left:16px}.tr{top:14px;right:16px;gap:9px}.bl{bottom:18px;left:16px}.br{bottom:18px;right:16px}.eyes svg{width:24px;height:14px}
-  .bar{font-size:12.5px;bottom:54px}.spin .copy{bottom:96px;right:var(--pad)}.steps{bottom:auto;top:76px}
+  .intro{padding-bottom:52px}.bar{font-size:12.5px}
+  #pkg{width:calc(100% + 28px);margin:0 -14px}
 }
-@media (prefers-reduced-motion:reduce){
-  .bar,.lead{opacity:1;transform:none;transition:none}
-  #poster{transform:none;filter:none;opacity:1}  .spin{height:auto}.spin .pin{position:relative;height:90vh}
-}
+@media (prefers-reduced-motion:reduce){.bar,.rise{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -100,14 +98,13 @@ h2{font:600 clamp(20px,1.7vw,25px)/1.25 var(--sans);letter-spacing:-.03em}
   <div class="corner bl"><a href="index.html">XXIDLUA</a></div>
   <div class="corner br">2024</div>
 </div>
-<div id="flash" aria-hidden="true"></div>
 
 <main>
 <section class="intro" id="intro">
   <h1 style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">Whiplash</h1>
-  <div id="cover" role="img" aria-label="Whiplash album art: chrome lettering with a crack of lightning running through it"></div>
-  <p class="lead"><span class="en">Made after listening to aespa's Whiplash. The song is spare, cold and looks ahead, so I gave its name a body of 3D chrome.</span><span class="ko">aespa의 Whiplash를 듣고 만든 작업입니다. 간결하고 차가운, 미래를 향한 사운드를 3D 크롬 타이포그래피로 옮겼습니다.</span></p>
+  <div class="set"><div id="cover" role="img" aria-label="Whiplash: chrome lettering with a crack of lightning running through it"></div></div>
   <dl class="bar">
+    <div class="first"><dd class="lead"><span class="en">Made after listening to aespa's Whiplash. The song is spare, cold and looks ahead, so I gave its name a body of 3D chrome.</span><span class="ko">aespa의 Whiplash를 듣고 만든 작업입니다. 간결하고 차가운, 미래를 향한 사운드를 3D 크롬 타이포그래피로 옮겼습니다.</span></dd></div>
     <div><dt><span class="en">Project</span><span class="ko">프로젝트</span></dt><dd><span class="en">Whiplash: album art, CD, poster</span><span class="ko">Whiplash 앨범 아트 · CD · 포스터</span></dd></div>
     <div><dt><span class="en">Role</span><span class="ko">기여</span></dt><dd><span class="en">Everything: 3D lettering, layout, mockups</span><span class="ko">전체 · 3D 레터링, 레이아웃, 목업</span></dd></div>
     <div><dt><span class="en">Field</span><span class="ko">분야</span></dt><dd><span class="en">Graphic · 3D typography</span><span class="ko">그래픽 · 3D 타이포그래피</span></dd></div>
@@ -115,164 +112,73 @@ h2{font:600 clamp(20px,1.7vw,25px)/1.25 var(--sans);letter-spacing:-.03em}
   </dl>
 </section>
 
-<section class="spin" id="spin">
-  <div class="pin">
-    <canvas id="gl" role="img" aria-label="The Whiplash CD in 3D. It spins in a clear tray, lifts out and turns over as you scroll. Drag to turn it."></canvas>
-    <img id="still" src="whiplash/case-white.jpg" alt="Whiplash CD in a clear case" width="1440" height="1440" loading="lazy">
-    <div class="copy">
-      <h2><span class="en">Finished as a disc</span><span class="ko">CD로 마무리</span></h2>
-      <p><span class="en">To show a sound that is simple but hard to shake off, I built a metal chrome surface in 3D and put it on the letters, then took it through to a CD so the metallic feel carries to the object you would hold.</span><span class="ko">간결하지만 중독적인 사운드를 표현하려고 3D로 메탈 크롬 질감을 만들어 글자에 입혔고, 그 메탈릭한 느낌이 손에 쥐는 물건까지 가도록 CD로 마무리했습니다.</span></p>
-    </div>
-    <ol class="steps" id="steps" aria-hidden="true"><li class="cur"><span class="en">Case</span><span class="ko">케이스</span></li><li><span class="en">Disc</span><span class="ko">디스크</span></li><li><span class="en">Reverse</span><span class="ko">뒷면</span></li></ol>
+<section class="cd">
+  <div id="pkg" role="img" aria-label="The Whiplash CD in its clear case. The disc turns; drag it to turn it yourself.">
+    <img src="whiplash/cd/plate.webp" alt="" width="1440" height="1440">
+    <div id="disc"></div><div id="sheen"></div><div id="cre"></div><div id="hi"></div>
+    <img src="whiplash/cd/top.webp" alt="" width="1440" height="1440">
+  </div>
+  <div class="note">
+    <h2><span class="en">CD packaging</span><span class="ko">CD 패키징</span></h2>
+    <p><span class="en">To show a sound that is simple but hard to shake off, I built a metal chrome surface in 3D and put it on the letters, then took it through to a CD so the metallic feel carries to the object you would hold.</span><span class="ko">간결하지만 중독적인 사운드를 표현하려고 3D로 메탈 크롬 질감을 만들어 글자에 입혔고, 그 메탈릭한 느낌이 손에 쥐는 물건까지 가도록 CD 패키징으로 마무리했습니다.</span></p>
   </div>
 </section>
 
-<section class="two" id="two">
-  <figure><img src="whiplash/white.jpg" alt="Whiplash album art: chrome lettering and a black crack of lightning on white" width="1440" height="1440" loading="lazy"></figure>
-  <div class="copy">
-    <h2><span class="en">Album art</span><span class="ko">앨범 아트</span></h2>
-    <p><span class="en">The cover keeps to the white of the set: the chrome lettering, its reflection, and one crack of lightning running through. The logo above and the release date below are set small so the letters stay the loudest thing on the sheet.</span><span class="ko">커버는 흰 배경 위에 크롬 글자와 그 반사, 그리고 글자를 가로지르는 번개 한 줄만 두었습니다. 위의 로고와 아래의 발매일은 작게 넣어, 글자가 화면에서 가장 크게 들리도록 했습니다.</span></p>
-  </div>
+<section class="pair">
+  <figure class="art rise">
+    <img src="whiplash/white.jpg" alt="Whiplash album art: chrome lettering and a black crack of lightning on white" width="1440" height="1440" loading="lazy">
+    <figcaption class="note"><h2><span class="en">Album art</span><span class="ko">앨범 아트</span></h2><p><span class="en">The cover keeps to white: the chrome lettering, its reflection, and one crack of lightning running through. The logo above and the release date below are set small so the letters stay the loudest thing on the sheet.</span><span class="ko">커버는 흰 배경 위에 크롬 글자와 그 반사, 글자를 가로지르는 번개 한 줄만 두었습니다. 위의 로고와 아래의 발매일은 작게 넣어 글자가 가장 크게 들리도록 했습니다.</span></p></figcaption>
+  </figure>
+  <figure class="poster rise">
+    <img src="whiplash/poster.jpg" alt="Whiplash poster: tilted chrome lettering on black" width="1019" height="1440" loading="lazy">
+    <figcaption class="note"><h2><span class="en">Poster</span><span class="ko">포스터</span></h2><p><span class="en">To carry over the mood of the music video, the chrome lettering runs across the sheet on a tilt. A logo modelled in 3D sits above it, and "whiplash" in a Y2K face below. The ground is left black, with light used to pull the eye to the letters. The release date and my Instagram handle close the edges.</span><span class="ko">뮤직비디오의 분위기를 가져오려고 크롬을 입힌 3D 타이포그래피를 화면 가득 기울여 배치했습니다. 위에는 3D로 만든 로고를, 아래에는 Y2K 서체로 쓴 whiplash를 두었습니다. 배경은 검게 비우고 조명으로 글자에 시선이 가게 했습니다. 발매일과 인스타그램 아이디로 가장자리를 마감했습니다.</span></p></figcaption>
+  </figure>
 </section>
 
-<section class="night-sec" id="night">
-  <div class="stage" id="stage">
-    <div class="copy">
-      <h2><span class="en">Poster</span><span class="ko">포스터</span></h2>
-      <p><span class="en">To carry over the mood of the music video, the chrome lettering runs across the sheet on a tilt. A logo modelled in 3D sits above it, and "whiplash" in a Y2K face below. The ground of the poster is left black, with light used to pull the eye to the letters. The release date and my Instagram handle close the edges.</span><span class="ko">뮤직비디오의 분위기를 가져오려고 크롬을 입힌 3D 타이포그래피를 화면 가득 기울여 배치했습니다. 위에는 3D로 만든 로고를, 아래에는 Y2K 서체로 쓴 whiplash를 두었습니다. 배경은 검게 비우고 조명으로 글자에 시선이 가게 했습니다. 발매일과 인스타그램 아이디로 가장자리를 마감했습니다.</span></p>
-    </div>
-    <div class="fig">
-      <img id="poster" src="whiplash/poster.jpg" alt="Whiplash poster: tilted chrome lettering on black with two thin orbit lines" width="1019" height="1440">
-    </div>
-  </div>
-  <div id="run" aria-hidden="true"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"></div>
-  <div class="end"><span><span class="en">Personal work. Unofficial fan artwork, not a commission.</span><span class="ko">개인 작업 · 비공식 팬 아트워크 (의뢰 작업 아님)</span></span><a href="portfolio.html"><span class="en">Back to the portfolio</span><span class="ko">포트폴리오로 돌아가기</span></a></div>
-</section>
+<div class="runw"><div id="run" aria-hidden="true"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"><img src="whiplash/wordmark.png" alt="" width="2421" height="507" loading="lazy"></div></div>
+<div class="end"><span><span class="en">Personal work. Unofficial fan artwork, not a commission.</span><span class="ko">개인 작업 · 비공식 팬 아트워크 (의뢰 작업 아님)</span></span><a href="portfolio.html"><span class="en">Back to the portfolio</span><span class="ko">포트폴리오로 돌아가기</span></a></div>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ez = x => 1 - Math.pow(1 - clamp(x), 3), io = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ez = x => 1 - Math.pow(1 - clamp(x), 3);
 const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 let lang = 'en'; try { lang = localStorage.getItem('xx-lang') || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'); } catch (e) {}
 function applyLang() { document.documentElement.lang = lang; $('lang').textContent = lang === 'ko' ? 'ENGLISH' : '한국어'; }
 $('lang').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('xx-lang', lang); } catch (e) {} applyLang(); }); applyLang();
 
-/* strobe: at most two frames, never repeated inside a second */
-const fl = $('flash'); let lastFlash = -9;
-function flash(frames) { const now = performance.now() / 1000; if (reduce || now - lastFlash < 1) return; lastFlash = now; let k = 0; (function step() { if (k >= frames.length) { fl.style.opacity = 0; return; } fl.style.background = frames[k][0]; fl.style.opacity = 1; setTimeout(step, frames[k++][1]); })(); }
-
-/* cut 1: the cover in slices */
+/* 1: the lettering arrives once, in slices */
 const N = 16, cover = $('cover'), strips = [];
 for (let i = 0; i < N; i++) { const s = document.createElement('i'); s.style.top = (i * 100 / N) + '%'; s.style.height = (100 / N + .15) + '%'; s.style.backgroundPosition = `0 ${i * 100 / (N - 1)}%`; s.style.backgroundSize = `100% ${N * 100}%`; cover.appendChild(s); strips.push({ el: s, from: (i % 2 ? 1 : -1) * (40 + hash(i) * 70), d: hash(i + 9) * .28 }); }
-let t0 = null;
-const im0 = new Image(); im0.onload = im0.onerror = () => { if (t0 == null) { t0 = performance.now(); flash([['#e8112d', 70]]); setTimeout(() => document.body.classList.add('on'), reduce ? 0 : 620); } }; im0.src = 'whiplash/letters.jpg'; setTimeout(() => im0.onload(), 2500);
+let t0 = null, introDone = reduce;
+const im0 = new Image(); im0.onload = im0.onerror = () => { if (t0 == null) { t0 = performance.now(); setTimeout(() => document.body.classList.add('on'), reduce ? 0 : 700); } }; im0.src = 'whiplash/letters.jpg'; setTimeout(() => im0.onload(), 2500);
 
-/* scroll state */
-const spin = $('spin'), stage = $('stage'), run = $('run'), figs = [...document.querySelectorAll('#two figure')], steps = [...$('steps').children];
-let sy = scrollY, vel = 0, runX = 0, px = .5, py = .5;
-addEventListener('pointermove', e => { px = e.clientX / innerWidth; py = e.clientY / innerHeight; }, { passive: true });
-const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
-const S = window.__wh = { q: 0, vel: 0, t: 0, px: .5, py: .5 };
+/* 2: the disc turns in its case; drag to turn it by hand */
+const pkg = $('pkg'), disc = $('disc'), sheen = $('sheen'), BASE = 26; let ang = 0, av = BASE, drag = null, last = 0, pkgVis = false;
+const at = e => { const r = pkg.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height * .4944), e.clientX - (r.left + r.width * .507)); };
+pkg.addEventListener('pointerdown', e => { drag = at(e); av = 0; pkg.setPointerCapture(e.pointerId); });
+pkg.addEventListener('pointermove', e => { if (drag == null) return; const a = at(e); let d = a - drag; d = Math.atan2(Math.sin(d), Math.cos(d)) * 180 / Math.PI; drag = a; ang += d; av = av * .5 + d * 60 * .5; });
+const up = () => { drag = null; }; pkg.addEventListener('pointerup', up); pkg.addEventListener('pointercancel', up);
+new IntersectionObserver(es => { pkgVis = es[0].isIntersecting; }).observe(pkg);
+
+/* 3: the two sheets rise once; the wordmark drifts */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 }); document.querySelectorAll('.rise').forEach(e => io.observe(e));
+const run = $('run'); let runX = 0;
+
 function frame(now) {
-  const y = scrollY, dv = y - sy; sy = y; vel += (clamp(dv, -90, 90) - vel) * .18; const t = (now - (t0 || now)) / 1000;
-  S.q = prog(spin); S.vel = vel; S.t = now / 1000; S.px = px; S.py = py;
-  const st = S.q < .3 ? 0 : S.q < .56 || S.q > .86 ? 1 : 2; steps.forEach((e, i) => e.classList.toggle('cur', i === st));
-  if (!reduce) {
-    for (let i = 0; i < N; i++) { const s = strips[i], a = t0 == null ? 0 : ez((t - .12 - s.d) / .5), over = Math.sin(clamp((t - .12 - s.d) / .75) * Math.PI) * -1.6; s.el.style.transform = `translate3d(${(s.from * (1 - a) + over * (s.from > 0 ? 1 : -1) + vel * (i - N / 2) * .055)}vw,0,0) scaleX(${1 + (1 - a) * .5})`; s.el.style.opacity = a < .02 ? 0 : 1; }
-    figs.forEach((f, i) => f.style.transform = `skewY(${clamp(vel * (i ? -.05 : .05), -3, 3)}deg) translateY(${clamp(vel * (i ? .5 : -.5), -30, 30)}px)`);
-    runX -= 1.1 + Math.abs(vel) * .55; const half = run.scrollWidth / 2; if (-runX > half) runX += half; run.style.transform = `translate3d(${runX}px,0,0) skewX(${clamp(-vel * .35, -18, 18)}deg)`;
-  }
-  if (!stage.classList.contains('in') && stage.getBoundingClientRect().top < innerHeight * .62) { stage.classList.add('in'); flash([['#e8112d', 60]]); }
+  const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+  if (!introDone && t0 != null) { const t = (now - t0) / 1000; for (let i = 0; i < N; i++) { const s = strips[i], a = ez((t - .12 - s.d) / .5), over = Math.sin(clamp((t - .12 - s.d) / .75) * Math.PI) * -1.6; s.el.style.transform = `translate3d(${s.from * (1 - a) + over * (s.from > 0 ? 1 : -1)}vw,0,0) scaleX(${1 + (1 - a) * .5})`; s.el.style.opacity = a < .02 ? 0 : 1; } if (t > 1.4) { introDone = true; strips.forEach(s => s.el.style.transform = 'none'); } }
+  else if (t0 == null && !reduce) strips.forEach(s => s.el.style.opacity = 0);
+  if (pkgVis) { if (drag == null && !reduce) { av += (BASE - av) * Math.min(1, dt * 1.1); ang += av * dt; } disc.style.transform = `rotate(${ang}deg)`; sheen.style.setProperty('--a', (-ang * .12) + 'deg'); }
+  if (!reduce) { runX -= 42 * dt; const half = run.scrollWidth / 2; if (-runX > half) runX += half; run.style.transform = `translate3d(${runX}px,0,0)`; }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-if (reduce) strips.forEach(s => s.el.style.transform = 'none');
 
 const pupils = document.querySelectorAll('.pupil');
 addEventListener('pointermove', e => pupils.forEach(p => { const r = p.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); p.setAttribute('cx', (dx / d * 9 * k).toFixed(2)); p.setAttribute('cy', (dy / d * 4.2 * k).toFixed(2)); }), { passive: true });
-</script>
-<script type="module">
-/* cut 2: the disc */
-let THREE; try { THREE = await import('three'); } catch (e) { document.body.classList.add('nogl'); }
-if (THREE) try {
-  const S = window.__wh, cv = document.getElementById('gl'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), io = x => { x = clamp(x); return x * x * (3 - 2 * x); };
-  const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 50);
-  const tex = new THREE.TextureLoader().load('whiplash/white.jpg'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const common = `
-    varying vec2 vP; uniform float uSpin, uTilt;
-    float wedge(float a, float c, float w){ float d = abs(atan(sin(a - c), cos(a - c))); return smoothstep(w, 0., d); }
-    vec3 hue(float h){ return clamp(abs(fract(h + vec3(0., .667, .333)) * 6. - 3.) - 1., 0., 1.); }`;
-  const vs = `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
-  const uni = () => ({ uSpin: { value: 0 }, uTilt: { value: 0 }, uMap: { value: tex } });
-  const top = new THREE.ShaderMaterial({ uniforms: uni(), vertexShader: vs, fragmentShader: common + `
-    uniform sampler2D uMap;
-    void main(){ float r = length(vP), a = atan(vP.y, vP.x) + uSpin + uTilt * 2.2;
-      vec3 t = texture2D(uMap, vP * .5 + .5).rgb;
-      float w = wedge(a, .7, .34) + .7 * wedge(a, 2.45, .16) + wedge(a, 3.85, .42) + .6 * wedge(a, 5.5, .14);
-      float e = wedge(a, 1.12, .12) + wedge(a, 3.35, .12) + wedge(a, 4.35, .1);
-      vec3 silver = vec3(.60, .61, .63) + .46 * w + hue(a * .31 + r * .2) * e * .3;
-      vec3 col = t * silver; float ring = smoothstep(.335, .33, r);
-      col = mix(col, vec3(.78, .79, .81) + .2 * w, ring * .85);
-      col *= 1. - .25 * smoothstep(.985, 1., r);
-      gl_FragColor = vec4(col, 1.); }` });
-  const back = new THREE.ShaderMaterial({ uniforms: uni(), vertexShader: vs, fragmentShader: common + `
-    void main(){ float r = length(vP), a = atan(vP.y, vP.x) - uSpin + uTilt * 2.6;
-      float w = wedge(a, .5, .5) + wedge(a, 2.6, .34) + wedge(a, 4.4, .5);
-      vec3 rb = hue(a * .5 + r * .9 + uTilt * .6);
-      vec3 col = vec3(.62, .64, .68) * (.92 + .08 * sin(r * 240.)) + rb * w * .75 + .25 * wedge(a, 1.5, .08);
-      col = mix(col, vec3(.8), smoothstep(.335, .33, r) * .8);
-      gl_FragColor = vec4(col, 1.); }` });
-  const all = new THREE.Group(), flip = new THREE.Group(), disc = new THREE.Group(); scene.add(all); all.add(flip); flip.add(disc);
-  const ringG = new THREE.RingGeometry(.125, 1, 128, 1);
-  const f = new THREE.Mesh(ringG, top); f.position.z = .012; disc.add(f);
-  const b = new THREE.Mesh(ringG, back); b.rotation.y = Math.PI; b.position.z = -.012; disc.add(b);
-  const edge = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, .024, 128, 1, true), new THREE.MeshBasicMaterial({ color: 0xb9bcc2 })); edge.rotation.x = Math.PI / 2; disc.add(edge);
-  const hubM = new THREE.MeshBasicMaterial({ color: 0xd9dbe0, transparent: true, opacity: .75, side: THREE.DoubleSide });
-  disc.add(new THREE.Mesh(new THREE.RingGeometry(.058, .125, 64), hubM));
-  /* the clear tray, drawn in line */
-  const tray = new THREE.Group(); all.add(tray); tray.position.z = -.06;
-  const lm = new THREE.LineBasicMaterial({ color: 0x8e9096, transparent: true }), lm2 = new THREE.LineBasicMaterial({ color: 0xc3c5ca, transparent: true });
-  const loop = (pts, m = lm) => { const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(p[0], p[1], 0))); const l = new THREE.LineLoop(g, m); tray.add(l); return l; };
-  const circ = (r, n = 96, m = lm, x = 0, y = 0) => loop(Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 6.2832) * r, y + Math.sin(i / n * 6.2832) * r]), m);
-  const rr = (w, h, c) => { const p = []; for (const [sx, sy, a0] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i <= 8; i++) { const a = (a0 + i / 8) * Math.PI / 2; p.push([sx * (w - c) + Math.cos(a) * c, sy * (h - c) + Math.sin(a) * c]); } return p; };
-  const plate = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(rr(1.3, 1.15, .06).map(p => new THREE.Vector2(p[0], p[1])))), new THREE.MeshBasicMaterial({ color: 0xf4f4f6, transparent: true })); plate.position.set(-.1, 0, -.01); tray.add(plate);
-  loop(rr(1.3, 1.15, .06)).position.x = -.1; loop(rr(1.26, 1.11, .04), lm2).position.x = -.1;
-  loop([[-1.4, 1.15], [-1.22, 1.15], [-1.22, -1.15], [-1.4, -1.15]]); for (let i = 0; i < 9; i++) loop([[-1.37, .9 - i * .225], [-1.25, .9 - i * .225]], lm2);
-  circ(1.035); circ(1.06, 96, lm2); circ(.1, 32); circ(.2, 48, lm2);
-  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.2832; loop([[Math.cos(a) * .03, Math.sin(a) * .03], [Math.cos(a) * .095, Math.sin(a) * .095]]); }
-  for (const [x, y] of [[1.05, 1], [1.05, -1], [-1.05, 1], [-1.05, -1]]) circ(.07, 24, lm2, x * .98, y * .98);
-  /* soft shadow */
-  const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sg = sc.getContext('2d'), gr = sg.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(5,6,7,.34)'); gr.addColorStop(1, 'rgba(5,6,7,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false })); shadow.position.set(.12, -.2, -.5); all.add(shadow);
-
-  let W = 0, H = 0, spinA = 0, last = 0, yaw = 0, pitch = 0, vy = 0, vp = 0, drag = null, vis = true;
-  function size() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; R.setSize(W, H, false); cam.aspect = W / H; cam.position.set(0, 0, W < H ? 9.6 : 6.6); cam.updateProjectionMatrix(); }
-  size(); addEventListener('resize', size);
-  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY]; if (Math.abs(dx) > Math.abs(dy) || e.pointerType === 'mouse') { vy += dx * .0009; vp += dy * .0006; } });
-  const up = () => { drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
-  function draw(now) {
-    requestAnimationFrame(draw); if (!vis) { last = now; return; }
-    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; const q = S.q, t = now / 1000;
-    const lift = io((q - .2) / .2), fl = io((q - .52) / .13) - io((q - .82) / .13), mob = W < H;
-    if (!reduce) spinA += dt * (1.5 + Math.abs(S.vel) * .22 + lift * 1.2);
-    vy *= .93; vp *= .93; yaw += vy; pitch += vp; if (!drag) { yaw += -yaw * .035; pitch += -pitch * .05; } pitch = clamp(pitch, -1.1, 1.1);
-    all.rotation.set(-.42 + pitch + (S.py - .5) * .22 + lift * .2, .3 + yaw + (S.px - .5) * .5 - lift * .18, -.06);
-    all.position.set(mob ? 0 : .3, mob ? .75 : .14, 0);
-    disc.rotation.z = -spinA; flip.rotation.y = fl * Math.PI; flip.position.set(lift * (mob ? .1 : .78), lift * (mob ? .45 : .06), lift * .55);
-    tray.position.x = -lift * (mob ? .1 : .8); tray.position.y = -lift * (mob ? .6 : 0); const o = 1 - lift * .55; lm.opacity = o; lm2.opacity = o; plate.material.opacity = o;
-    shadow.position.x = .12 + flip.position.x * .8; shadow.material.opacity = .9 - lift * .25;
-    const tilt = all.rotation.y + fl * 1.4 + all.rotation.x * .5; for (const m of [top, back]) { m.uniforms.uSpin.value = -spinA; m.uniforms.uTilt.value = tilt; }
-    R.render(scene, cam);
-  }
-  requestAnimationFrame(draw);
-} catch (e) { document.body.classList.add('nogl'); console.warn(e); }
 </script>
 </body>
 </html>
