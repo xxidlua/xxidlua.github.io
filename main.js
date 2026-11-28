@@ -51,6 +51,9 @@ window.__mix=x=>{if(!AC||!bgm||!dreamG)return;x=Math.max(0,Math.min(1,x));if(Mat
 function startDream(){const d=$('#dream');if(!d||!AC||dreamG)return;try{const s=AC.createMediaElementSource(d);dreamG=AC.createGain();dreamG.gain.value=0;s.connect(dreamG).connect(AC.destination);d.play().catch(()=>{})}catch(e){}}
 let bgm=null;function startMusic(){const a=$('#bgm');if(!a)return;try{if(AC){startDream();if(!bgm){const s=AC.createMediaElementSource(a),g=AC.createGain();g.gain.value=0;s.connect(g).connect(AC.destination);bgm={g}}
   a.play().catch(()=>{});const g=bgm.g.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(0,AC.currentTime);g.linearRampToValueAtTime(.32,AC.currentTime+7)}else{a.volume=.3;a.play().catch(()=>{})}}catch(e){}}
+// arriving from the portfolio: no intro, the frame is already lit; sound wakes on the first touch
+if(location.hash==='#enter'){phase='main';hero.style.transition='none';stage.classList.add('open');dark.style.transition='none';dark.style.opacity=0;$('.type').classList.add('gone');document.documentElement.classList.add('now');document.body.classList.add('lit');
+  const wake=async()=>{removeEventListener('pointerdown',wake);if(!AC){await initAudio();startMusic()}};addEventListener('pointerdown',wake)}
 function onAct(){if(phase==='main')return;if(phase==='typing'){skipType=true;return}if(phase==='gate')enter();else if(phase==='await-lights')lightsOn()}
 let lastAct=0;const act=e=>{const t=performance.now();if(t-lastAct<450)return;lastAct=t;onAct()};addEventListener('pointerup',act);addEventListener('touchend',act,{passive:true});addEventListener('click',act);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}});
 // test hooks
