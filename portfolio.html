@@ -31,6 +31,7 @@ a{color:inherit;text-decoration:none}
 .tr{top:20px;right:27px;display:flex;align-items:center;gap:16px}
 .bl{bottom:22px;left:25px}.br{bottom:22px;right:27px}
 .corner a:hover,.corner a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.snd{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.snd:hover{text-decoration:underline;text-underline-offset:3px}
 .eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
 .eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -49,7 +50,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <body>
 <div class="corners">
   <nav class="corner tl" aria-label="Work"><p><a href="portfolio.html" aria-current="page">PORTFOLIO</a></p></nav>
-  <div class="corner tr"><span class="eyes" aria-hidden="true"><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg></span><a href="index.html#about">ABOUT ME</a></div>
+  <div class="corner tr"><span class="eyes" aria-hidden="true"><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg></span><button class="snd" id="snd" type="button" aria-pressed="false">SOUND OFF</button><a href="index.html#about">ABOUT ME</a></div>
   <div class="corner bl"><a href="index.html">XXIDLUA</a></div>
   <div class="corner br">2026</div>
 </div>
@@ -168,16 +169,16 @@ if (document.fonts) document.fonts.load('400 21px Italiana', 'Business Card');
 /* ---------- the hand ---------- */
 function pick(px, py) { let best = null, bd = 1e9; for (const n of nodes) { if (n.kind !== 'main' && n.kind !== 'sub') continue; const [x, y, s] = n.s || [0, 0, 1], main = n.kind === 'main', r = main ? 118 * s : 24, d = Math.hypot(px - x, (py - y - (main ? 20 * s : 0)) * (main ? .7 : 1)); if (d < r && d < bd) { bd = d; best = n; } } return best; }
 const pts = new Map(); let pinch0 = 0, zoom0 = 1;
-cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (busy || fly) return; dragging = true; moved = 0; last = [e.clientX, e.clientY]; vy = vp = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (busy || fly) return; if (e.pointerType !== 'mouse') { const n = pick(e.clientX, e.clientY); hum(n ? (n.parent || n) : null); } dragging = true; moved = 0; last = [e.clientX, e.clientY]; vy = vp = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
 addEventListener('pointermove', e => {
   if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!pinch0) { pinch0 = d; zoom0 = zoomT; } zoomT = Math.max(.6, Math.min(2.2, zoom0 * d / pinch0)); moved = 99; return; }
   if (dragging && e.pointerType !== 'mouse') { const dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); dYaw += dx * .0075; dPitch += dy * .0045; vy = vy * .5 + dx * .0075 * 30; vp = vp * .5 + dy * .0045 * 30; }
   else if (e.pointerType === 'mouse') { if (dragging) moved += Math.abs(e.movementX) + Math.abs(e.movementY);
     // the whole width of the screen is one full turn
-    mYawT = (e.clientX / W - .5) * Math.PI * 2; mPitchT = (e.clientY / H - .5) * 1.05; hover = pick(e.clientX, e.clientY); const h = hover && (hover.parent || hover); cv.classList.toggle('hot', !!h); }
+    mYawT = (e.clientX / W - .5) * Math.PI * 2; mPitchT = (e.clientY / H - .5) * 1.05; hover = pick(e.clientX, e.clientY); const h = hover && (hover.parent || hover); cv.classList.toggle('hot', !!h); hum(h || null); }
 });
-function up(e) { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!dragging) return; dragging = false; cv.classList.remove('drag'); if (moved < 8) { const n = pick(e.clientX, e.clientY); if (n) enter(n.parent || n); } }
+function up(e) { if (e.pointerType !== 'mouse') hum(null); pts.delete(e.pointerId); if (pts.size < 2) pinch0 = 0; if (!dragging) return; dragging = false; cv.classList.remove('drag'); if (moved < 8) { const n = pick(e.clientX, e.clientY); if (n) enter(n.parent || n); } }
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 addEventListener('wheel', e => { zoomT = Math.max(.6, Math.min(2.2, zoomT * Math.exp(-e.deltaY * .0012))); }, { passive: true });
 let ki = -1; addEventListener('keydown', e => { if (e.key === 'ArrowLeft') vy -= 1.4; else if (e.key === 'ArrowRight') vy += 1.4; else if (e.key === 'ArrowUp') vp -= .8; else if (e.key === 'ArrowDown') vp += .8; else if (e.key === 'Tab') { e.preventDefault(); ki = (ki + (e.shiftKey ? WORK.length - 1 : 1)) % WORK.length; hover = nodes.find(n => n.kind === 'main' && n.i === ki); face(hover, 1.1, 800, rebase); } else if (e.key === 'Enter' && hover) enter(hover.parent || hover); });
@@ -202,10 +203,53 @@ function enter(n) {
   const im = shots[n.w.shot + (portrait() ? 'p' : 'l')], ok = gl && im && im.complete && im.naturalWidth;
   if (reduce || !ok) { location.href = n.w.href; return; }
   const arrive = $('arrive'); arrive.src = im.src;
+  hum(null); whoosh();
   face(n, 1.35, 620, () => { compose(im); focus = [n.s[0] / W * 2 - 1, 1 - n.s[1] / H * 2]; document.documentElement.classList.add('going');
     going = { t0: performance.now(), d: 1900, end: () => { arrive.classList.add('on'); setTimeout(() => { location.href = n.w.href; }, 420); } }; });
 }
-addEventListener('pageshow', e => { if (e.persisted) { going = null; mixv = 0; busy = false; fly = null; $('arrive').classList.remove('on'); document.documentElement.classList.remove('going'); rebase(); zoomT = 1; } });
+addEventListener('pageshow', e => { if (e.persisted) { if (padG && AC) padG.gain.linearRampToValueAtTime(.5, AC.currentTime + 2); going = null; mixv = 0; busy = false; fly = null; $('arrive').classList.remove('on'); document.documentElement.classList.remove('going'); rebase(); zoomT = 1; } });
+
+/* ---------- sound: a slow pad drifting through four chords, far-off pings, and a low hum when a body is under the hand ---------- */
+let AC = null, master = null, humG = null, humO = [], padG = null, wantSound = true; try { wantSound = localStorage.getItem('xx-sound') !== 'off'; } catch (e) {}
+const sndBtn = $('snd'); function sndLabel() { const on = !!AC && AC.state === 'running' && wantSound; sndBtn.textContent = on ? 'SOUND ON' : 'SOUND OFF'; sndBtn.setAttribute('aria-pressed', on); }
+function startSound() {
+  if (AC) { AC.resume().then(sndLabel); return; }
+  const A = window.AudioContext || window.webkitAudioContext; if (!A) return; AC = new A();
+  master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); master.gain.linearRampToValueAtTime(wantSound ? .42 : 0, AC.currentTime + 4);
+  // a long, dark room
+  const len = AC.sampleRate * 5, ir = AC.createBuffer(2, len, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) - lp) * .22; d[i] = lp * Math.pow(1 - i / len, 2.6); } }
+  const rev = AC.createConvolver(); rev.buffer = ir; const wet = AC.createGain(); wet.gain.value = .9; rev.connect(wet).connect(master);
+  const dry = AC.createGain(); dry.gain.value = .35; dry.connect(master);
+  // pad
+  const CH = [[73.42, 110, 174.61, 261.63, 329.63], [58.27, 87.31, 146.83, 220, 261.63], [87.31, 130.81, 220, 329.63, 392], [65.41, 98, 164.81, 246.94, 293.66]];
+  padG = AC.createGain(); padG.gain.value = .5; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = .4; padG.connect(lp); lp.connect(rev); lp.connect(dry);
+  const lfo = AC.createOscillator(), lfoG = AC.createGain(); lfo.frequency.value = .03; lfoG.gain.value = 320; lfo.connect(lfoG).connect(lp.frequency); lfo.start();
+  const voices = CH[0].map((f, k) => { const g = AC.createGain(); g.gain.value = [.2, .16, .12, .07, .05][k]; const os = [0, 1].map(j => { const o = AC.createOscillator(); o.type = j ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = (j ? 7 : -6) + k * 1.5; o.connect(g); o.start(); return o; });
+    const trem = AC.createOscillator(), tg = AC.createGain(); trem.frequency.value = .05 + k * .017; tg.gain.value = g.gain.value * .45; trem.connect(tg).connect(g.gain); trem.start(); g.connect(padG); return os; });
+  let ci = 0; (function step() { if (!AC) return; ci = (ci + 1) % CH.length; const t0 = AC.currentTime; voices.forEach((os, k) => os.forEach(o => { o.frequency.cancelScheduledValues(t0); o.frequency.setValueAtTime(o.frequency.value, t0); o.frequency.exponentialRampToValueAtTime(CH[ci][k], t0 + 7); })); setTimeout(step, 17000); })();
+  // far-off pings
+  const SC = [587.33, 659.26, 880, 987.77, 1174.66, 1318.51, 1760];
+  (function ping() { if (!AC) return; if (AC.state === 'running' && !document.hidden) { const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime; o.type = 'sine'; o.frequency.value = SC[Math.random() * SC.length | 0]; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.035, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + 2.6); o.connect(g).connect(rev); o.start(t0); o.stop(t0 + 2.8); } setTimeout(ping, 2600 + Math.random() * 5200); })();
+  // the hum under the hand
+  humG = AC.createGain(); humG.gain.value = 0; const hl = AC.createBiquadFilter(); hl.type = 'lowpass'; hl.frequency.value = 640; humG.connect(hl); hl.connect(master); hl.connect(rev);
+  humO = [1, 2, 3].map((m, j) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = j === 2 ? 'triangle' : 'sine'; o.frequency.value = 82 * m; g.gain.value = [1, .6, .28][j]; o.connect(g).connect(humG); o.start(); return o; });
+  const wob = AC.createOscillator(), wg = AC.createGain(); wob.frequency.value = 5.2; wg.gain.value = 1.4; wob.connect(wg); humO.forEach(o => wg.connect(o.frequency)); wob.start();
+  AC.resume().then(sndLabel); sndLabel();
+}
+const HUM = [82.41, 61.74, 98]; let humOn = null;
+function hum(n) { // n: a body, or null
+  if (!AC || !humG || n === humOn) return; humOn = n; const t0 = AC.currentTime; humG.gain.cancelScheduledValues(t0); humG.gain.setValueAtTime(humG.gain.value, t0);
+  if (n) { humO.forEach((o, j) => { o.frequency.cancelScheduledValues(t0); o.frequency.setValueAtTime(HUM[n.i] * (j + 1) * .94, t0); o.frequency.exponentialRampToValueAtTime(HUM[n.i] * (j + 1), t0 + .35); }); humG.gain.linearRampToValueAtTime(.34, t0 + .22); }
+  else humG.gain.linearRampToValueAtTime(0, t0 + .55);
+}
+function whoosh() { if (!AC || AC.state !== 'running') return; const t0 = AC.currentTime, n = AC.sampleRate * 2.2, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(); src.buffer = b; const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8; bp.frequency.setValueAtTime(260, t0); bp.frequency.exponentialRampToValueAtTime(3200, t0 + 1.1); bp.frequency.exponentialRampToValueAtTime(500, t0 + 2.1);
+  const g = AC.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.22, t0 + .9); g.gain.linearRampToValueAtTime(0, t0 + 2.2); src.connect(bp).connect(g).connect(master); src.start(t0);
+  if (padG) padG.gain.linearRampToValueAtTime(0, t0 + 2.2); }
+sndBtn.addEventListener('click', e => { e.stopPropagation(); if (!AC) { wantSound = true; startSound(); } else { wantSound = !(AC.state === 'running' && wantSound); AC.resume(); master.gain.cancelScheduledValues(AC.currentTime); master.gain.linearRampToValueAtTime(wantSound ? .42 : 0, AC.currentTime + .6); } try { localStorage.setItem('xx-sound', wantSound ? 'on' : 'off'); } catch (e) {} setTimeout(sndLabel, 80); });
+// browsers only let sound begin after a touch, a click or a key: try at once, then on the first of those
+if (wantSound) { try { startSound(); } catch (e) {} const wake = () => { if (wantSound) startSound(); if (AC && AC.state === 'running') { removeEventListener('pointerdown', wake, true); removeEventListener('keydown', wake, true); } }; addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true); }
+sndLabel();
 const pupils = document.querySelectorAll('.pupil');
 addEventListener('pointermove', e => pupils.forEach(p => { const r = p.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); p.setAttribute('cx', (dx / d * 9 * k).toFixed(2)); p.setAttribute('cy', (dy / d * 4.2 * k).toFixed(2)); }), { passive: true });
 </script>
