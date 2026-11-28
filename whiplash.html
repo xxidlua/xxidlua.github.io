@@ -149,7 +149,7 @@ function applyLang() { document.documentElement.lang = lang; $('lang').textConte
 $('lang').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('xx-lang', lang); } catch (e) {} applyLang(); }); applyLang();
 
 /* 1: the lettering arrives once: molten chrome that sets into the word */
-const cover = $('cover'), ink = document.createElement('i'); cover.appendChild(ink); const DUR = 1.6, AMT = 300, FQ = .011;
+const cover = $('cover'), ink = document.createElement('i'); cover.appendChild(ink); const DUR = 1.6, AMT = 110, FQ = .011;
 let t0 = null, introDone = reduce; if (reduce) { ink.style.filter = 'none'; ink.style.opacity = 1; }
 const im0 = new Image(); im0.onload = im0.onerror = () => { if (t0 == null) { t0 = performance.now(); setTimeout(() => document.body.classList.add('on'), reduce ? 0 : DUR * 700); } }; im0.src = 'whiplash/letters.jpg'; setTimeout(() => im0.onload(), 2500);
 
