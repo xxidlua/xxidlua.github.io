@@ -9,18 +9,19 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /*
 IDEA: a dreamer's star chart, printed. The portfolio is a small constellation hanging in front of a sheet of ivory paper:
       three bodies of work, each a cloud of stippled ink (the leaflet's roses are drawn the same way), with the words that belong to them on fine thread.
       It turns with the hand: move across the screen and it comes all the way round. Pick a body and every dot on the chart lets go,
       scatters, and settles again as the first picture of that work.
-COLOUR: paper #F3F0EA; inks from the card and leaflet: purple #5A598B, night #17131C with mauve #B3A2B4, mint-green #5E9C8C.
-TYPE: small on purpose. Italiana for the three names, Inter Tight for everything orbiting them.
+COLOUR: paper white #FFFFFF; inks from the card and leaflet: purple #5A598B, night #17131C with mauve #B3A2B4, mint-green #5E9C8C.
+TYPE: small on purpose. Pretendard for every name and label.
 */
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#f3f0ea;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;background:#fff;overflow:hidden;overscroll-behavior:none}
 body{font:500 15px/1.45 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -35,12 +36,12 @@ a{color:inherit;text-decoration:none}
 .eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
 .eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#paper{z-index:0;background:radial-gradient(120% 90% at 50% 46%,#f6f3ee 0%,#f1ede6 55%,#e6e1d8 100%)}
+#paper{z-index:0;background:radial-gradient(120% 90% at 50% 46%,#fff 0%,#fbfbfc 55%,#f1f1f3 100%)}
 #ink{z-index:2;pointer-events:none}
 #chart{z-index:3;cursor:grab;transition:opacity .45s}
 #chart.drag{cursor:grabbing}#chart.hot{cursor:pointer}
 .going #chart{opacity:0;pointer-events:none}
-#grain{z-index:4;pointer-events:none;opacity:.42;mix-blend-mode:multiply}
+#grain{z-index:4;pointer-events:none;opacity:.26;mix-blend-mode:multiply}
 #arrive{position:fixed;inset:0;z-index:30;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .38s ease}
 #arrive.on{opacity:1}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -134,7 +135,7 @@ let tile = 12, focus = [0, 0];
 function size() { D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; for (const c of [cv, glc]) { c.width = W * D; c.height = H * D; } if (gl) gl.viewport(0, 0, W * D, H * D); }
 size(); addEventListener('resize', size);
 /* paper grain */
-(function paper() { const g0 = $('grain'), s = 256, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), im = g.createImageData(s, s), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = 228 + rnd() * 27 + (rnd() < .014 ? -38 : 0); d[i] = v; d[i + 1] = v - 1; d[i + 2] = v - 4; d[i + 3] = 255; } g.putImageData(im, 0, 0); g0.width = g0.height = 1; g0.style.background = `url(${c.toDataURL()}) 0 0/256px`; })();
+(function paper() { const g0 = $('grain'), s = 256, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), im = g.createImageData(s, s), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = 228 + rnd() * 27 + (rnd() < .014 ? -38 : 0); d[i] = v; d[i + 1] = v; d[i + 2] = v + 1; d[i + 3] = 255; } g.putImageData(im, 0, 0); g0.width = g0.height = 1; g0.style.background = `url(${c.toDataURL()}) 0 0/256px`; })();
 
 /* ---------- frame ---------- */
 function frame(now) {
@@ -157,15 +158,15 @@ function frame(now) {
   ctx.setLineDash([]); ctx.textBaseline = 'middle';
   for (const n of nodes) if (n.kind === 'main') { const [x, y, s, z] = n.s, r = 210 * s, g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, n.w.ink2 + '3a'); g.addColorStop(.5, n.w.ink2 + '14'); g.addColorStop(1, n.w.ink2 + '00'); ctx.globalAlpha = fog(z); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
   for (const n of nodes) { const [x, y, s, z] = n.s, f = fog(z);
-    if (n.kind === 'root') { ctx.globalAlpha = f; ctx.fillStyle = '#f3f0ea'; ctx.strokeStyle = '#1c1a22'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y, 15 * s, 9 * s, 0, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#1c1a22'; ctx.beginPath(); ctx.arc(x + Math.max(-1, Math.min(1, mYawT / 3)) * 8 * s, y + mPitchT * 9 * s, 3.4 * s, 0, 6.3); ctx.fill(); continue; }
-    if (n.kind === 'main') { const on = hover === n || (hover && hover.parent === n); ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, f + .3); ctx.fillStyle = '#1c1a22'; ctx.font = `400 ${Math.min(27, Math.max(15, 21 * s))}px Italiana, serif`;
+    if (n.kind === 'root') { ctx.globalAlpha = f; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1c1a22'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y, 15 * s, 9 * s, 0, 0, 6.3); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#1c1a22'; ctx.beginPath(); ctx.arc(x + Math.max(-1, Math.min(1, mYawT / 3)) * 8 * s, y + mPitchT * 9 * s, 3.4 * s, 0, 6.3); ctx.fill(); continue; }
+    if (n.kind === 'main') { const on = hover === n || (hover && hover.parent === n); ctx.textAlign = 'center'; ctx.globalAlpha = Math.min(1, f + .3); ctx.fillStyle = '#1c1a22'; ctx.font = `600 ${Math.min(24, Math.max(14, 19 * s))}px "Pretendard Variable", Pretendard, sans-serif`;
       const ty = y + 140 * s; ctx.fillText(n.label, x, ty); if (on && n.w.href) { const w = ctx.measureText(n.label).width; ctx.globalAlpha = .7; ctx.fillRect(x - w / 2, ty + 14 * s + 2, w, 1); } continue; }
     if (!n.label) continue; const on = hover === n || hover === n.parent, right = x > n.parent.s[0];
-    ctx.globalAlpha = f * (on ? 1 : .6); ctx.fillStyle = '#1c1a22'; ctx.font = `${on ? 500 : 400} ${Math.min(15, Math.max(10.5, 13 * s))}px "Inter Tight", sans-serif`; ctx.textAlign = right ? 'left' : 'right'; ctx.fillText(n.label, x + (right ? 1 : -1) * (12 * s + 5), y + .5); }
+    ctx.globalAlpha = f * (on ? 1 : .6); ctx.fillStyle = '#1c1a22'; ctx.font = `${on ? 500 : 400} ${Math.min(15, Math.max(10.5, 13 * s))}px "Pretendard Variable", Pretendard, sans-serif`; ctx.textAlign = right ? 'left' : 'right'; ctx.fillText(n.label, x + (right ? 1 : -1) * (12 * s + 5), y + .5); }
   ctx.globalAlpha = 1; requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-if (document.fonts) document.fonts.load('400 21px Italiana', 'Business Card');
+if (document.fonts) document.fonts.load('600 19px "Pretendard Variable"', 'Business Card');
 
 /* ---------- the hand ---------- */
 function pick(px, py) { let best = null, bd = 1e9; for (const n of nodes) { if (n.kind !== 'main' && n.kind !== 'sub') continue; const [x, y, s] = n.s || [0, 0, 1], main = n.kind === 'main', r = main ? 118 * s : 24, d = Math.hypot(px - x, (py - y - (main ? 20 * s : 0)) * (main ? .7 : 1)); if (d < r && d < bd) { bd = d; best = n; } } return best; }
