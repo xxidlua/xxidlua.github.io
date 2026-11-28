@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haemurok, Mago · XXIDLUA Graphic</title>
+<meta name="description" content="Haemurok: a 53-second found-footage creature short about Mago, the giant grandmother of Korean folklore. Blender previs, AI image and video generation, and the prompts behind every shot.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter+Tight:wght@400;500&family=Italiana&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+ROOM: the screening room of the exhibition. Projector black, one film on the wall, the paperwork of how it was made laid out underneath.
+COLOUR: projector black #070605, paper ivory #E8E1D5, fog mauve #B3A2B4 (the film's sky), dim #8F8892.
+TYPE: Noto Serif KR for the film's own title (set vertically, as on a 1968 record), Italiana for headings, Inter Tight for labels and reading, Special Elite for anything typed into a machine (the prompts).
+LAYOUT: a narrow margin column for the step, a wide column for the evidence.
+*/
+:root{--bg:#070605;--ink:#e8e1d5;--dim:#8f8892;--mauve:#b3a2b4;--line:rgba(232,225,213,.14);--panel:#100e11}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth}
+body{font:400 16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mauve);outline-offset:3px}
+.corners{position:fixed;inset:0;z-index:25;pointer-events:none;color:#fff;mix-blend-mode:difference;font:500 15px/1.45 "Inter Tight",sans-serif;letter-spacing:.01em}
+.corner{position:absolute;pointer-events:auto}
+.tl{top:22px;left:25px}.tl p+p{margin-top:18px}
+.tr{top:20px;right:27px;display:flex;align-items:center;gap:16px}
+.bl{bottom:22px;left:25px}.br{bottom:22px;right:27px}
+.corner a{text-decoration:none}.corner a:hover,.corner a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
+.eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
+
+/* ---- the film ---- */
+.screen{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,3.4vw,56px);padding:84px clamp(25px,5vw,80px) 76px}
+.vt{justify-self:end;writing-mode:vertical-rl;font:600 clamp(40px,5.6vw,92px)/1.05 "Noto Serif KR",serif;letter-spacing:.12em;color:var(--ink);white-space:nowrap}
+.vt small{font:400 .26em/1 "Noto Serif KR",serif;letter-spacing:.3em;color:var(--mauve);margin-top:1.4em;display:inline-block}
+.film{position:relative;width:min(72vh,54vw,760px);aspect-ratio:1080/1000;background:#000;box-shadow:0 0 120px rgba(179,162,180,.10)}
+.film video{width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;left:50%;bottom:18px;translate:-50% 0;font:500 14px/1 "Inter Tight",sans-serif;color:#070605;background:var(--ink);border:0;padding:11px 16px 11px 14px;border-radius:99px;cursor:pointer;display:flex;gap:9px;align-items:center;transition:opacity .4s,transform .2s}
+.snd:hover{transform:scale(1.04)}.snd svg{width:14px;height:14px;fill:currentColor}
+.film.live .snd{opacity:0;pointer-events:none}
+.label{max-width:31ch;align-self:end;padding-bottom:6px}
+.label h1{font:400 clamp(30px,2.6vw,42px)/1.08 "Italiana",serif;margin-bottom:14px}
+.label p{font-size:14.5px;line-height:1.6;color:#cfc8bd}
+.label dl{margin-top:18px;font-size:13px;line-height:1.7;color:var(--dim);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.label dd{color:#cfc8bd}
+
+/* ---- the paperwork ---- */
+main{max-width:1320px;margin:0 auto;padding:0 clamp(25px,5vw,80px)}
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(72px,10vw,140px) 0 0}
+.sec>header{position:sticky;top:130px;align-self:start}
+.step{font:400 13px/1 "Special Elite",monospace;color:var(--mauve);margin-bottom:12px}
+.sec h2{font:400 clamp(30px,3vw,44px)/1.06 "Italiana",serif}
+.lead{font-size:clamp(17px,1.45vw,20px);line-height:1.55;max-width:62ch;color:#ded7cb}
+.body p+p{margin-top:14px}
+.note{font-size:13.5px;line-height:1.6;color:var(--dim);max-width:70ch}
+.gap{margin-top:clamp(28px,3.4vw,48px)}
+figure{margin:0}figcaption{font-size:13px;line-height:1.5;color:var(--dim);margin-top:10px;max-width:70ch}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.pipeline li{list-style:none;padding:18px 18px 4px 0;border-right:1px solid var(--line);padding-left:18px}
+.pipeline li:first-child{padding-left:0}.pipeline li:last-child{border-right:0}
+.pipeline b{display:block;font:400 22px/1.15 "Italiana",serif;margin:6px 0 8px}
+.pipeline span{font:400 12px/1 "Special Elite",monospace;color:var(--mauve)}
+.pipeline p{font-size:13.5px;line-height:1.55;color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:12.5px;color:var(--dim)}.facts dd{font:400 21px/1.2 "Italiana",serif;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px)}
+.two video,.two img{width:100%;background:#000}.two video{aspect-ratio:1080/1000;object-fit:cover}.wide{grid-column:1/-1;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+th{font-weight:500;text-align:left;color:var(--dim);font-size:12.5px;padding:0 14px 9px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.f{font:400 12.5px/1.6 "Special Elite",monospace;color:var(--mauve);white-space:nowrap}
+td.bar{width:22%;min-width:120px}td.bar i{display:block;height:5px;background:var(--mauve);opacity:.75;margin-top:8px}
+td.k{white-space:nowrap;color:#f3ede2}
+.scroll{overflow-x:auto}
+
+/* swap tiles: resting state is the finished picture, hover / focus / tap shows what it came from */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,14px)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,14px)}
+.swap{position:relative;display:block;width:100%;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden;color:inherit;font:inherit;text-align:left}
+.swap img{width:100%;height:auto}
+.swap img+img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.swap:hover img+img,.swap:focus-visible img+img,.swap.on img+img{opacity:1}
+.swap span{position:absolute;left:8px;bottom:8px;font:500 11.5px/1 "Inter Tight",sans-serif;background:rgba(7,6,5,.72);padding:6px 8px;color:var(--ink)}
+.swap span b{font-weight:500}.swap span b+b{display:none}
+.swap:hover span b,.swap:focus-visible span b,.swap.on span b{display:none}
+.swap:hover span b+b,.swap:focus-visible span b+b,.swap.on span b+b{display:inline}
+
+/* the typed record */
+.prompt{font:400 13.5px/1.72 "Special Elite",monospace;color:#d9d2c6;white-space:pre-wrap;background:var(--panel);border-left:2px solid var(--mauve);padding:18px 20px;max-width:86ch}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Show prompt";font-size:12.5px;color:var(--dim);white-space:nowrap}
+details[open] summary::after{content:"Hide"}
+details .prompt{margin:0 0 18px}
+
+/* the chain: eleven keyframes, eleven generated segments between them */
+.chain{display:flex;align-items:center;overflow-x:auto;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.kf{flex:1 1 0;min-width:62px;border:0;padding:0;background:none;cursor:pointer;color:var(--dim);font:500 11.5px/1 "Inter Tight",sans-serif;text-align:center}
+.kf img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:7px;opacity:.55;transition:opacity .25s,outline-color .25s;outline:1px solid transparent;outline-offset:3px}
+.kf:hover img,.kf.on img,.kf.end img{opacity:1}.kf.on img{outline-color:var(--mauve)}.kf.on,.kf.end{color:var(--ink)}
+.sg{flex:0 0 30px;width:30px;height:30px;margin:0 -1px 18px;border:0;background:none;cursor:pointer;position:relative;color:var(--dim);font:400 12px/30px "Special Elite",monospace}
+.sg::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.sg b{position:relative;display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-weight:400;transition:all .2s}
+.sg:hover b{border-color:var(--mauve);color:var(--ink)}.sg.on b{background:var(--mauve);border-color:var(--mauve);color:#070605}
+.sg.on::before{background:var(--mauve)}
+.panel{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);margin-top:14px;align-items:start}
+.panel .view{position:relative;background:#000;aspect-ratio:1080/1000}
+.panel .view video,.panel .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel h3{font:400 clamp(24px,2.2vw,32px)/1.12 "Italiana",serif;margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.meta b{font-weight:400;color:#cfc8bd}
+.fix{font-size:14px;line-height:1.55;color:#cfc8bd;margin-bottom:16px;max-width:70ch}
+.fix::before{content:"What changed · ";color:var(--mauve)}
+.hint{font-size:12.5px;color:var(--dim);margin-top:10px}
+.tools{columns:2;column-gap:40px;font-size:14.5px;line-height:1.55;max-width:900px}
+.tools li{list-style:none;break-inside:avoid;padding:11px 0;border-top:1px solid var(--line)}
+.tools b{font-weight:500;display:block}.tools span{color:var(--dim);font-size:13.5px}
+footer{margin:clamp(90px,12vw,170px) auto 0;padding:26px clamp(25px,5vw,80px) 84px;max-width:1320px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14px;color:var(--dim)}
+footer a{color:var(--ink);text-underline-offset:3px}
+
+@media (max-width:980px){
+  .corners{position:absolute;height:100svh}
+  .screen{grid-template-columns:1fr;justify-items:center;gap:22px;padding:96px 22px 70px}
+  .vt{writing-mode:horizontal-tb;justify-self:center;font-size:clamp(40px,12vw,64px);letter-spacing:.14em;text-align:center}
+  .vt small{display:block;margin:10px 0 0;letter-spacing:.3em}
+  .film{width:min(100%,62vh)}
+  .label{max-width:46ch;align-self:auto}
+  .sec{grid-template-columns:minmax(0,1fr);gap:18px}.wide{grid-column:auto}.sec>header{position:static}
+  .pipeline{grid-template-columns:1fr 1fr}.pipeline li{border-right:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .panel{grid-template-columns:1fr}.panel .view{max-width:420px}
+  .grid4{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .corners{font-size:11.5px;letter-spacing:.03em}.tl{top:16px;left:16px}.tl p+p{margin-top:10px}.tr{top:14px;right:16px;gap:9px}.bl{bottom:18px;left:16px}.br{bottom:18px;right:16px}.eyes svg{width:24px;height:14px}
+  main{padding:0 18px}.two{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}
+  .tools{columns:1}.prompt{font-size:12.5px;padding:14px}
+  td.bar{display:none}footer{flex-direction:column;padding:22px 18px 70px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swap img+img,.kf img,.sg b{transition:none}}
+</style>
+</head>
+<body>
+<div class="corners">
+  <nav class="corner tl" aria-label="Work"><p><a href="graphic.html" aria-current="page">GRAPHIC</a></p><p><a href="index.html#typography">TYPOGRAPHY</a><br><a href="index.html#ux-ui">UX UI DESIGN</a></p></nav>
+  <div class="corner tr"><span class="eyes" aria-hidden="true"><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg></span><a href="index.html#about">ABOUT ME</a></div>
+  <div class="corner bl"><a href="index.html">SPECIMEN 002</a></div>
+  <div class="corner br">2026</div>
+</div>
+
+<section class="screen" aria-label="The film">
+  <p class="vt" lang="ko" aria-label="Haemurok, the Mago chapter">海霧錄<small>麻姑條</small></p>
+  <div class="film" id="film">
+    <video id="main" src="mago/haemurok.mp4" poster="mago/poster.jpg" muted loop playsinline preload="metadata"></video>
+    <button class="snd" id="snd" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play with sound</button>
+  </div>
+  <div class="label">
+    <h1>Haemurok, the Mago chapter</h1>
+    <p>Mago is the giant grandmother who shaped the mountains and islands in Korean folklore. Here she is a creature. A man hides in the reeds of a foggy west-coast mudflat in 1968 and keeps filming, in one unbroken take, until she finds him.</p>
+    <dl><dt>Form</dt><dd>Found-footage short, one take</dd><dt>Length</dt><dd>53.6 s, 1080 × 1000, 24 fps</dd><dt>Made with</dt><dd>Blender, Higgsfield, ffmpeg, Python</dd><dt>Year</dt><dd>2026</dd></dl>
+  </div>
+</section>
+
+<main>
+<section class="sec" id="process">
+  <header><p class="step">How it was made</p><h2>Layout first, pictures second</h2></header>
+  <div class="body">
+    <p class="lead">This is an AI-generated film, but the camera was never left to the model. Every shot was staged in 3D first, turned into a photographic keyframe, and only then generated as video between two fixed frames.</p>
+    <ol class="pipeline gap">
+      <li><span>1</span><b>Blender previs</b><p>One camera, 1,050 frames. The whole take blocked out with rough models.</p></li>
+      <li><span>2</span><b>Design and keyframes</b><p>The creature designed in black and white, recoloured, then eleven keyframes painted over previs frames.</p></li>
+      <li><span>3</span><b>One take in eleven parts</b><p>Each video segment starts on one keyframe and must land on the next, so nothing cuts.</p></li>
+      <li><span>4</span><b>Edit, damage, sound</b><p>The drop, the swallow, the film damage and the whole soundtrack are built by hand, without generation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="previs">
+  <header><p class="step">1</p><h2>Blender previs</h2></header>
+  <div class="body">
+    <p class="lead">A single camera, CAM_POV, carries the whole film. It sits 1.45 m above the cameraman's feet on a bluff, twelve metres over the mudflat, and its lens is keyframed like a 16 mm zoom: wide when he hides, long when he reaches for the water spout.</p>
+    <dl class="facts gap">
+      <div><dt>Timeline</dt><dd>1,050 frames</dd></div><div><dt>Sensor</dt><dd>10.26 mm (16 mm film)</dd></div><div><dt>Lens range</dt><dd>12 to 90 mm</dd></div><div><dt>Mago</dt><dd>58 m tall</dd></div><div><dt>Previs body</dt><dd>46,200 polygons</dd></div><div><dt>Rig</dt><dd>14 bones</dd></div>
+    </dl>
+    <div class="two gap">
+      <figure><video src="mago/previs.mp4" muted loop playsinline preload="none" data-auto poster="mago/pv/p1a.jpg"></video><figcaption>Previs v1: the full take through the camera.</figcaption></figure>
+      <figure><video src="mago/turntable.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>The previs model of Mago. It is a block-out for scale and staging; her surface comes later, from the design sheets.</figcaption></figure>
+    </div>
+    <figure class="gap"><img src="mago/layout.jpg" alt="Blender scene seen from outside: mudflat, the bluff, Mago standing in the sea, and the camera path drawn in orange" loading="lazy"><figcaption>The scene from outside. The orange line is the camera: hide, flinch, run, get lifted 36 m into the air, swing round to her face.</figcaption></figure>
+    <figure class="gap"><img src="mago/model.jpg" alt="The previs model in clay, wireframe and x-ray with rig" loading="lazy"><figcaption>Clay, wireframe, and x-ray with the rig: root, two spine bones, head, three bones per arm, two per leg.</figcaption></figure>
+    <div class="scroll gap"><table>
+      <thead><tr><th>Frames</th><th></th><th>Beat</th><th>What the camera does</th><th>Lens</th></tr></thead>
+      <tbody id="beats"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="design">
+  <header><p class="step">2</p><h2>Designing Mago</h2></header>
+  <div class="body">
+    <p class="lead">Her body is stone, never skin: fractured granite, strata, barnacles. Where eyes should be there are only hollows. She wears what is left of a white hemp hanbok, torn and mouldy.</p>
+    <p class="note gap">The design was settled in black and white. When the look of the film changed to faded colour, the creature was not redesigned. Each sheet went back in as a reference with one instruction: keep everything, change only colour and mood. Hover or tap a sheet to see the black-and-white original.</p>
+    <div class="grid4" style="margin-top:18px">
+      <button class="swap" type="button"><img src="mago/ds/c_face.jpg" alt="Face of Mago, faded colour" loading="lazy"><img src="mago/ds/bw_face.jpg" alt="" loading="lazy"><span><b>Face · recoloured</b><b>Face · original</b></span></button>
+      <button class="swap" type="button"><img src="mago/ds/c_hanbok.jpg" alt="Mago in a torn hemp hanbok, faded colour" loading="lazy"><img src="mago/ds/bw_hanbok.jpg" alt="" loading="lazy"><span><b>Hanbok · recoloured</b><b>Hanbok · original</b></span></button>
+      <button class="swap" type="button"><img src="mago/ds/c_hand.jpg" alt="Giant stone hand from below, faded colour" loading="lazy"><img src="mago/ds/bw_hand.jpg" alt="" loading="lazy"><span><b>Hand · recoloured</b><b>Hand · original</b></span></button>
+      <button class="swap" type="button"><img src="mago/ds/c_mouth.jpg" alt="Sea-cave mouth with stone teeth, faded colour" loading="lazy"><img src="mago/ds/bw_mouth.jpg" alt="" loading="lazy"><span><b>Mouth · recoloured</b><b>Mouth · original</b></span></button>
+    </div>
+    <div class="gap">
+      <details><summary>Design prompt · face, black and white, no reference image</summary><pre class="prompt" data-x="bw_face"></pre></details>
+      <details><summary>Design prompt · hanbok sheet, black and white</summary><pre class="prompt" data-x="bw_hanbok"></pre></details>
+      <details><summary>Design prompt · hand</summary><pre class="prompt" data-x="bw_hand"></pre></details>
+      <details><summary>Design prompt · mouth</summary><pre class="prompt" data-x="bw_mouth"></pre></details>
+      <details open><summary>Look conversion · black and white to faded 16 mm colour</summary><pre class="prompt" data-x="look"></pre></details>
+      <details><summary>Dressing the body · face sheet plus hanbok sheet as references</summary><pre class="prompt" data-x="dress"></pre></details>
+    </div>
+    <p class="note" style="margin-top:14px">Model: gpt_image_2_6 on Higgsfield, 9:8, quality high. Prompts are shown exactly as sent.</p>
+  </div>
+</section>
+
+<section class="sec" id="real">
+  <header><p class="step">2, continued</p><h2>From layout to photograph</h2></header>
+  <div class="body">
+    <p class="lead">Keyframes were made by handing the image model a previs frame and telling it to use that frame only for composition. The grey blocks decide where things stand. The model decides what they are made of.</p>
+    <p class="hint gap">Hover or tap a frame to see the Blender layout underneath it.</p>
+    <div class="grid3" id="pairs" style="margin-top:12px"></div>
+    <div class="gap"><details open><summary>Keyframe K1 · previs frame 60 as the composition reference</summary><pre class="prompt" data-kf="k1"></pre></details></div>
+  </div>
+</section>
+
+<section class="sec" id="take">
+  <header><p class="step">3</p><h2>One take in eleven parts</h2></header>
+  <div class="body">
+    <p class="lead">A video model cannot hold fifty seconds. So the take is a chain: segment 1 starts on keyframe K1 and has to finish exactly on K2, segment 2 starts on K2, and so on. Every seam is a frame both sides already agree on.</p>
+  </div>
+  <div class="wide">
+    <p class="hint">Pick a numbered segment to see its footage and prompt, or a keyframe to see how that frame was made.</p>
+    <div class="chain" id="chain" role="tablist" aria-label="Keyframes and segments"></div>
+    <div class="panel" id="panel" aria-live="polite">
+      <div class="view"><img id="pimg" alt=""><video id="pvid" muted playsinline preload="none"></video></div>
+      <div><h3 id="ptitle"></h3><p class="meta" id="pmeta"></p><p class="fix" id="pfix"></p><pre class="prompt" id="pprompt"></pre></div>
+    </div>
+    <p class="note" style="margin-top:16px">Video model: seedance_2_5 on Higgsfield, omni_reference mode, 480p draft used as the final resolution, generated 1:1 and cropped to 1080 × 1000. Seams overlap by a 0.125 s dissolve (0.25 s between segments 4 and 5).</p>
+  </div>
+</section>
+
+<section class="sec" id="edit">
+  <header><p class="step">4</p><h2>Made in the edit</h2></header>
+  <div class="body">
+    <p class="lead">From version 5 onward nothing was generated. The moments people remember from the film are edits: the camera hitting the ground, the pull into the throat, the picture rotting once she has him.</p>
+    <p class="hint gap">Hover or tap to see the clean edit before the damage pass.</p>
+    <div class="two" style="margin-top:12px">
+      <button class="swap" type="button"><img src="mago/pv/fx1b.jpg" alt="The hand, with film damage and frost creeping in from the edges" loading="lazy"><img src="mago/pv/fx1a.jpg" alt="" loading="lazy"><span><b>Final · damage pass</b><b>Clean edit</b></span></button>
+      <button class="swap" type="button"><img src="mago/pv/fx2b.jpg" alt="The face, mostly eaten by moss and static" loading="lazy"><img src="mago/pv/fx2a.jpg" alt="" loading="lazy"><span><b>Final · damage pass</b><b>Clean edit</b></span></button>
+    </div>
+    <div class="scroll gap"><table>
+      <thead><tr><th>What</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Joining the take</td><td>Eleven clips conformed to 24 fps and overlapped with short dissolves. Each seam checked by comparing the last frame of one clip with the first of the next (SSIM).</td></tr>
+        <tr><td class="k">Stutter repair</td><td>Duplicate frames inside clips removed and refilled with motion interpolation; three frozen frames rebuilt by blending their neighbours.</td></tr>
+        <tr><td class="k">The drop</td><td>The picture rotates 90° as the camera lands on its side and rotates back when he grabs it, with a zoom up to 1.42× so the corners never show.</td></tr>
+        <tr><td class="k">The swallow</td><td>Two seconds of footage compressed to 0.9 s on an accelerating curve, an exponential zoom to 10× centred on the throat, shake, blur, then 0.6 s of black.</td></tr>
+        <tr><td class="k">Film damage</td><td>Per-frame numpy passes: grain, colour channels slipping apart, horizontal tears, dropout bars. Short and hard at seams, the roar, the drop and the grab.</td></tr>
+        <tr><td class="k">Moss and frost</td><td>From the moment he is caught, a grey crust grows inward from the edges until it covers about 60% of the frame. The order it spreads in comes from a ranked noise map.</td></tr>
+        <tr><td class="k">Handheld shake</td><td>Added only where the picture sat too still: her stare, and the face. None while the camera lies on the ground.</td></tr>
+        <tr><td class="k">Title</td><td>Static, then the title typed one character at a time with a typewriter strike on each, in Noto Serif KR.</td></tr>
+        <tr><td class="k">Sound</td><td>Clip audio cleaned with fades, then wind, the roar at 7.7 s, surf, frightened breathing, grinding stone, rock impacts, a low drone that swells after the grab, and scraped dissonant strings. Source sounds from the Epidemic Sound library.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="concept">
+  <header><p class="step">Extra</p><h2>Concept visualisation</h2></header>
+  <div class="body">
+    <figure><img src="mago/concept.jpg" alt="Three generated images of Mago styled as clay, wireframe and x-ray renders" loading="lazy"><figcaption>These three are generated images drawn from the design sheets and styled as clay, wireframe and x-ray. They are not renders of a 3D model. The only real 3D model in the project is the Blender previs block-out shown above.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <header><p class="step">Credits</p><h2>Tools and roles</h2></header>
+  <div class="body">
+    <ul class="tools">
+      <li><b>Seo Yea June (XXIDLUA)</b><span>Concept, story, creature direction, look, every keep-or-redo decision</span></li>
+      <li><b>Blender 5.3</b><span>Previs, camera layout, model turntable</span></li>
+      <li><b>Higgsfield · gpt_image_2_6</b><span>Design sheets, look conversion, keyframes</span></li>
+      <li><b>Higgsfield · seedance_2_5</b><span>Eleven video segments, start and end frame locked</span></li>
+      <li><b>ffmpeg, Python (numpy, PIL)</b><span>Edit, frame repair, film damage, title, sound mix</span></li>
+      <li><b>Claude</b><span>Blender scripting, prompt writing, edit code</span></li>
+      <li><b>ChatGPT</b><span>The three concept visualisation images</span></li>
+      <li><b>Epidemic Sound</b><span>Sound effects and drone sources</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer><a href="index.html">Back to the exhibition</a><span>Haemurok, the Mago chapter · XXIDLUA 2026</span></footer>
+
+<script>
+const DATA = {"segs": [{"n": 1, "a": "k1", "b": "k2", "t": 0.0, "len": 5.04, "req": 5, "note": "Re-generated after the keyframes were rebuilt on the previs frames. The prompt gives every laborer his own off-beat rhythm so they stop moving in unison. Duplicate frames were filled by interpolation in the edit.", "job": "19c7fefc-6802-4d17-a47d-9cc316134771", "prompt": "One continuous unbroken handheld 16mm found-footage take, no cut, no dissolve. A man hidden in reeds films laborers on a foggy mudflat; each works at his own off-beat rhythm (one digs, one sits smoking, two haul a rope in uneven tugs, one walks away under an A-frame carrier). After two seconds water begins to surge at the foot of the islet: he pans slightly and zooms in with a rough handheld telephoto zoom, focus hunting, and the shot must finish exactly on the final frame: the foot of the rocky islet with white water pouring between the rocks, the group of laborers at the left, reed blades in the foreground. Faded 16mm color film, grain, dust. Sound: wind in reeds, shovel thuds, rope creak, then a low rumble growing."}, {"n": 2, "a": "k2", "b": "k3", "t": 4.92, "len": 4.04, "req": 4, "note": "Kept from an earlier pass. No re-generation.", "job": "47c18c90-f085-478b-853d-1a7a4a38544b", "prompt": "One continuous unbroken handheld 16mm found-footage take, no cut, no dissolve. Telephoto view of the foot of a rocky islet: a huge column of seawater bursts up, the islet itself shudders and begins to rise, rocks slide off, laborers stagger and run, birds scatter. An enormous roar hits. The cameraman flinches violently: the view jerks, blurs and drops straight down as he ducks, sweeping past reeds, and ends pointing down at his own muddy feet in the reeds, shaking. Real camera movement, heavy motion blur. Faded 16mm color film, grain, dust. Sound: a colossal grinding roar, crashing water, distant screams, a gasp, reeds scraping the microphone."}, {"n": 3, "a": "k3", "b": "k4", "t": 8.83, "len": 5.04, "req": 5, "note": "Re-generated after K4 was replaced with the foggier handprint frame.", "job": "e2107669-a61d-41ff-a2ed-25a539de1d5b", "prompt": "One continuous unbroken handheld 16mm found-footage take, no cut, no dissolve. The lens points straight down at the cameraman's own muddy feet; his toes point toward the top of the frame. He retreats BACKWARD in fright: each foot in turn lifts and is placed further toward the BOTTOM of the frame, heel first, small shuffling steps, one heel slipping. Because he is backing away, the mud, puddles and bent reeds slide steadily toward the TOP of the frame and his own fresh footprints are left in front of his toes. He never steps toward the top of the frame. After two and a half seconds he stops, crouching, and slowly, fearfully raises the lens: the view tilts up past mud and reeds with motion blur and settles, trembling, on the giant handprint in the foggy mudflat. Faded 16mm color film, grain, dust. Sound: panicked breathing, squelching mud, reeds, wind, a low distant stone groan."}, {"n": 4, "a": "k4", "b": "k5", "t": 13.75, "len": 4.04, "req": 4, "note": "Re-generated on the foggier K4.", "job": "c9c1d263-63d2-4037-8a3e-6030078f29e3", "prompt": "One continuous unbroken handheld 16mm found-footage take, no cut, no dissolve. The trembling lens holds on the giant handprint in the foggy mudflat; seawater seeps into the finger hollows; far behind, something huge and pale is barely visible in the fog. A creak of wood off to the side: the cameraman whips the lens sideways and up, a fast pan with heavy motion blur across fog and reeds, and it settles on a wooden fishing boat thrown high into a pine tree, nets dripping. Faded 16mm color film, grain, dust. Sound: wind, lapping water, shaky breathing, wood creaking, dripping."}, {"n": 5, "a": "k5", "b": "k6", "t": 17.54, "len": 5.04, "req": 5, "note": "Third take. Earlier takes drew the handprint like a white paper cut-out. K4 was added as an extra reference and the prompt now spells out that it is dark wet mud.", "job": "3b1ddd04-1094-478c-9153-a63f3fe9b4bb", "prompt": "One continuous unbroken handheld 16mm found-footage take, no cut, no dissolve. There are no people, no hands, no arms anywhere in this shot; only landscape and the distant giant. The lens looks up at a fishing boat lodged in a pine tree, nets dripping. A deep grinding of stone comes from the sea. The view whips back the way it came: a fast pan down and sideways with motion blur across empty reeds and the empty foggy mudflat. The giant handprint pressed into the mud, exactly as in the reference image, passes through the lower part of the frame: it is a deep dark depression of wet brown-grey mud with crumbled rims and murky dark seawater pooled in the finger hollows, the same dark color as the surrounding mud, realistic and photographic. It is never white, never pale, never flat, never a clean cutout shape. Standing in the shallow sea straight beyond the handprint is the colossal stone grandmother, small and far away at first. A shaky telephoto zoom pushes in on her, focus hunting, until she fills the frame from head to feet: upright, kelp hair over her face, pines on her head. She slowly lowers her head toward the lens and holds still. Faded 16mm color film, grain, dust. Sound: creaking wood, grinding stone, surf, wind, a choked breath."}, {"n": 6, "a": "k6", "b": "k7", "t": 22.46, "len": 4.04, "req": 4, "note": "Re-generated after K6 and K7 were rebuilt on previs frames. The camera rolling onto its side is added in the edit.", "job": "a7b29e06-1ade-4de0-8597-97af20101c5b", "prompt": "One continuous unbroken 16mm found-footage take, no cut, no dissolve. Telephoto view of the colossal stone grandmother standing in the shallow sea, staring at the lens through her hanging kelp hair; she leans forward and takes one slow step. The cameraman panics: the zoom snaps back wide and after one second he loses his grip. The view falls, plunging down through the reeds with heavy motion blur, hits the mud with a jolt and a small bounce, and comes to rest at ground level, perfectly still, looking across wet mud and pebbles between reed stems at the giantess standing far off in the fog. No device or object is visible on the ground. Faded 16mm color film, grain, dust. Sound: a gasp, reeds whipping the microphone, a hard thud and clatter, then wind and distant grinding stone."}, {"n": 7, "a": "k7", "b": "k8", "t": 26.38, "len": 6.04, "req": 6, "note": "Re-generated on the new K7. Duplicate frames in the run were interpolated; the camera righting itself is done in the edit.", "job": "3c793d1d-7c5d-40c0-be64-82d55e729fbc", "prompt": "One continuous unbroken 16mm found-footage take, no cut, no dissolve. Ground-level view, completely still, across mud and reed stems: the colossal stone grandmother far off in the fog takes one slow enormous step closer, puddles ripple. No device or object lies on the ground. After one and a half seconds a man's muddy hand grabs the lens from the side; the view is snatched up and he runs away from her: chaotic shaking, reeds whipping past, mud and his own running feet, blurred sky. A vast shadow falls over him. He looks up while running: the view swings upward and the giant open stone hand, five rock fingers, one broken, descends out of the fog over him, filling the frame. Faded 16mm color film, grain, heavy motion blur. Sound: frantic breathing, squelching running steps, reeds, a deep groan of stone, rushing air."}, {"n": 8, "a": "k8", "b": "k8d", "t": 32.29, "len": 5.04, "req": 5, "note": "A new in-between keyframe, looking down from the hand, splits the lift into two segments.", "job": "60942e65-abc8-4f4e-a898-5125b32aafb3", "prompt": "One continuous unbroken 16mm found-footage take, no cut, no dissolve. Point of view of a running man looking up as a colossal open stone hand descends on him out of the fog. The rock fingers close around him, pebbles and seawater raining down; the view is jolted and tipped forward so the lens now points down. He is lifted fast: the mudflat, reed beds and the giant handprint drop away beneath him and shrink, the edge of the sea slides into view, fog wisps pass below. His own legs in muddy white trousers come into the bottom of the frame, kicking wildly in the empty air. The barnacle-crusted fingers grip along the top and side of the frame. Vertigo, wind. Faded 16mm color film, grain, motion blur, lens crack lines. Sound: grinding stone, rushing wind, a man screaming, cloth flapping."}, {"n": 9, "a": "k8d", "b": "k9", "t": 37.21, "len": 4.04, "req": 4, "note": "Second half of the lift, paired with segment 8.", "job": "18ef0929-f2db-4cbd-b136-a0a19d9c5b84", "prompt": "One continuous unbroken 16mm found-footage take, no cut, no dissolve. Point of view of a man held high in a colossal stone hand, looking down past his own kicking legs at the mudflat and sea far below. The hand turns him: the view swings up and around in one sweeping arc, the ground sliding out of frame, the horizon tilting, then blank lavender fog and hanging strands of wet kelp hair sweeping past the lens, and it comes to rest, held in the stone fingers, face to face with the enormous weathered rock face of the stone grandmother, fog drifting across it. Her eyes are black barnacle-crusted hollows, no eyeballs. Faded 16mm color film, grain, motion blur, lens crack lines. Sound: wind roaring, then sudden quiet, dripping water, a deep slow breath, a whimper."}, {"n": 10, "a": "k9", "b": "k10", "t": 41.13, "len": 5.04, "req": 5, "note": "Third take. Earlier takes grew eyes, so the prompt now states she has no eyes at all and only her mouth moves.", "job": "203ec4aa-cd16-4591-81b0-b5d82c965246", "prompt": "One continuous unbroken 16mm found-footage take, no cut, no dissolve. Held in giant stone fingers, face to face with the enormous rock face of the stone grandmother, fog drifting, kelp hair dripping. She has no eyes at all: where eyes would be there are only solid rough rock and clusters of barnacles half hidden under hanging kelp, unchanged for the whole shot. Nothing opens there, nothing shines, nothing looks out; no eyeball, no iris, no pupil, no glint, no glow. Only her mouth moves: after a second of stillness her stone jaw cracks and slowly drops open wide like a sea cave, broken stone teeth, seawater pouring out, mist rushing from the black throat. The hand carries the view forward and down toward the mouth until the cave mouth and its stone teeth fill the whole frame. All wet rock, no flesh, no blood. Faded 16mm color film, grain, shake, lens crack lines. Sound: slow grinding stone, a deep hollow breath, pouring water, a whimper rising to a scream."}, {"n": 11, "a": "k10", "b": null, "t": 46.04, "len": 1.5, "req": 4, "note": "Reused from the first scene-by-scene pass. Only 1.5 s survives: the first 2.0 s is sped up to 0.9 s, and the pull into the throat, the shake and the blackout are built in the edit.", "job": "e91e8893-8f23-4e21-ba8f-7999890707cb", "prompt": "Found footage, 16mm point of view being pushed into the giant sea-cave mouth of the stone grandmother. The broken stone teeth pass overhead and below as the view moves inward, seawater streams off them, kelp and nets brush past the lens, cold mist rushes out. The view tumbles forward into the black throat, the stone jaws grind shut behind and the light narrows to a slit, then total darkness. No blood, no flesh, only wet rock. Faded 16mm color film, grain, heavy shake, lens crack lines. Sound: roaring hollow wind, grinding stone, rushing water, a scream cut off, then silence."}], "kfs": [{"id": "k1", "code": "K1", "name": "Laborers", "ref": "Blender previs frame 60 for composition, plus a fog-look draft", "job": "7ed138de-eef5-41ae-8bbb-e0331077069f", "prompt": "Use the first reference image (a rough 3D layout render) ONLY for composition: same camera position low inside tall reeds, same placement of the tall rocky sea-stack islet with pines on the left-centre, same mudflat and horizon line, reed stalks crossing the foreground. Use the second reference image for the look: photographic, faded 1960s 16mm color film, thick lavender-grey sea fog, very low saturation, grain, dust, vignette. Render it as a real photograph, not 3D. On the mudflat at the foot of the islet place only SEVEN laborers in white cotton work clothes, Korea 1968, scattered IRREGULARLY at different distances and heights, not in a row, with uneven gaps, some overlapping, each in a clearly different pose: (1) nearest, left: a man mid-swing digging with a long shovel, (2) beside him a man sitting on a rock resting, smoking, (3) further right two men together bent forward hauling a thick rope toward the islet, (4) far right, alone, a man walking away bent under a loaded wooden A-frame carrier, (5) centre back, a man standing straight, hand shading his eyes, looking up at the islet, (6) far back in the fog a tiny figure crouching by a small beached wooden boat. Tools, baskets and a rope lie on the mud. No lamps, no modern objects, no text."}, {"id": "k2", "code": "K2", "name": "Water bursts", "ref": "An earlier draft, edited for realism only", "job": "e3404552-262c-49c4-aa9b-42e0d4f5a834", "prompt": "Edit the reference image. Keep exactly the same composition, subject, design, palette and faded 1960s 16mm color film style. Do not change the style. Improve only realism and detail so it reads as a real photograph shot on film: true rock geology with fracture planes, strata, wet tide lines, barnacles, seaweed; real water with correct surf and spray; real telephoto compression and soft focus falloff. Add thick cold sea fog and haze layered in depth, distant shapes half dissolved in mist. Very low saturation, lavender-grey, grain, dust, vignette. No lamps, no modern objects, no text."}, {"id": "k3", "code": "K3", "name": "His own feet", "ref": "An earlier draft, edited for realism only", "job": "d1e34264-9449-4fb9-b4b3-18cddcc9f47a", "prompt": "Edit the reference image. Keep exactly the same composition (camera pointed down at the cameraman's own feet in the reeds and mud), palette and faded 1960s 16mm color film style. Do not change the style. Improve only realism and detail so it reads as a real photograph shot on film: worn 1960s Korean rubber shoes (gomusin) or old canvas shoes caked in mud, rolled trouser cuffs, wet mud with footprints and puddles, bent and broken reed stems, real motion blur from a shaking handheld camera. Thin ground mist between the reeds. Very low saturation, grain, dust, vignette. No modern objects, no text."}, {"id": "k4", "code": "K4", "name": "The handprint", "ref": "An earlier draft, edited to thicken the fog", "job": "049697e9-d78a-4046-a148-4be527698393", "prompt": "Edit the reference image. Keep everything exactly the same: composition, reeds, mudflat, giant handprint, sea, film look, colors. Change only this: much thicker sea fog over the distant giant legs and hemp skirt at the top of the frame, so they are only a faint pale ghostly silhouette, about one third as visible as now, edges dissolving into the lavender-grey sky, lower part swallowed by a fog bank over the water. The viewer should notice them only on a second look. The handprint in the foreground stays clear. No other change."}, {"id": "k5", "code": "K5", "name": "Boat in the pine", "ref": "An earlier draft, edited for realism only", "job": "6aa11ae1-af53-47c6-a403-ab5b35091306", "prompt": "Edit the reference image. Keep exactly the same composition, subject (a wooden fishing boat lodged high in a pine tree), palette and faded 1960s 16mm color film style. Do not change the style. Improve only realism and detail so it reads as a real photograph shot on film: real pine bark and needles, real weathered boat planks, torn nets and ropes hanging and dripping, broken branches. Add thick cold sea fog and haze around and behind the tree, the background a blank milky lavender-grey. Very low saturation, grain, dust, vignette. No lamps, no modern objects, no text."}, {"id": "k6", "code": "K6", "name": "Mago appears", "ref": "Blender previs frame 640, K4, and the hanbok design sheet", "job": "5e3a9b4f-d89b-40d2-9d7c-3af75c33d749", "prompt": "Use the first reference image (a rough 3D layout render) ONLY for composition and staging: same low camera inside reeds, same size and position of the giant figure in the frame, standing upright in the shallow sea just beyond the mudflat, seen frontally and whole from head to feet, small pines on top of her head and shoulders, long hair hanging over her face down to her waist, reed stalks crossing the foreground. This is the same place as the second reference image a moment later, zoomed in: same foggy tidal flat, same sea band, same faded 1960s 16mm color film look. Render as a real photograph, not 3D. The figure is the giant stone grandmother of the third reference image: body of dark fractured granite with strata and barnacles, torn moldy white hemp hanbok with long rags, long wet kelp hair covering the face so that only dark barnacle-crusted eye hollows and a crack of a mouth show between the strands. She stands still and faces the camera, head slightly lowered toward it. Thick lavender-grey sea fog half dissolves her, surf at her feet, tiny sea birds for scale. Very low saturation, grain, dust, vignette. No lamps, no modern objects, no text."}, {"id": "k7", "code": "K7", "name": "Dropped camera", "ref": "K6 and an earlier ground-level draft", "job": "09698efb-b15e-421f-b011-96979778ff28", "prompt": "The exact same scene, same moment and same giant stone grandmother as the first reference image (same body, hanbok rags, kelp hair over her face, pines on her head, same position standing in the shallow sea, same fog and film look), but now seen from ground level: the lens rests a few centimetres above the wet mud at the edge of the reeds, as in the second reference image. Draw it normally upright with a level horizon. Bottom foreground: blurred wet pebbles, mud and broken reed stems, reed stalks rising at both sides. Middle: the flat mudflat with the dark flooded handprint as a thin dark ellipse. Beyond: the sea band and the giantess standing perfectly vertical, whole figure visible, looking toward the lens, half dissolved in thick lavender-grey fog. No device or object on the ground. Faded 1960s 16mm color film, very low saturation, grain, dust, vignette, a thin lens crack in one corner. No text."}, {"id": "k8", "code": "K8", "name": "The hand", "ref": "The hand design sheet", "job": "78e50548-bd48-4a36-bd53-d0e9e8b59ef3", "prompt": "Edit the reference image. Keep exactly the same composition and hand design (giant clawed open stone palm seen from below, five fingers, one finger broken, only sky between the fingers), palette and faded 1960s 16mm color film style. Do not change the design or style. Improve only realism and detail so it reads as a real photograph of a colossal rock formation shot on film: hard dark granite and basalt, fracture planes, strata, barnacles, mussels, dripping seaweed, falling pebbles and seawater. NO skin. Add thick cold sea fog so the fingertips and wrist dissolve into mist, giving enormous scale. Very low saturation, lavender-grey, grain, dust, vignette. No text."}, {"id": "k8d", "code": "K8b", "name": "Looking down", "ref": "K4 and K8", "job": "83727e37-edce-454d-bde7-be8bed9f5989", "prompt": "Found footage frame, 16mm point of view of a man who has been snatched up by a colossal stone hand and is dangling high in the air, the lens pointing straight down. Far below, tilted at an angle: the foggy tidal mudflat with reed beds reduced to tiny tufts, puddles, the dark flooded giant handprint seen from above, and the edge of the dull grey-mint sea with thin white surf, as in the first reference image seen from fifty metres up. At the bottom of the frame his own two legs in muddy white cotton trousers and rubber shoes kick helplessly in the empty air, motion-blurred. Along the top and one side of the frame, out of focus, the huge barnacle-crusted rock fingers of the hand from the second reference image grip him. Vertigo, wind, fog wisps passing below. Same faded 1960s 16mm color film look: very low saturation, lavender-grey haze, heavy grain, dust, vignette, thin lens crack lines. Photographic realism. No text."}, {"id": "k9", "code": "K9", "name": "The face", "ref": "The face design sheet and an earlier draft", "job": "6c8de15d-03fb-432c-944a-abaa3c568c54", "prompt": "Found footage frame, 16mm camera held by a man lifted in a giant stone hand, face to face with the giant stone grandmother Mago, Korea 1968. Keep her face design exactly as in the first reference image; improve only realism, scale and atmosphere. Her face fills the frame like a weathered sea cliff carved by tides, not a human face: hard dark granite and basalt, sharp fracture planes, horizontal bedding strata, tide lines, salt stains, lichen, limpets and dense barnacle colonies, wet seaweed. NO human skin, no pores, no fleshy lips, no human eyeballs: the eyes are deep dark hollows crusted with barnacles, with only a dull wet glint far inside, unclear and blind-looking. Long strands of wet kelp hair hang across the face. The mouth is a jagged sea-cave crack with broken stone teeth, slightly open and black inside, seawater dripping. The enormous stone fingertips of her hand rise at the bottom edge of the frame, out of focus. Colossal scale: thick cold sea fog drifts between the camera and the face, the forehead and the edges of the face dissolve into mist, tiny sea birds fly in front of her cheek for scale. Dim overcast light from above, soft rim light through fog. Flat lavender-grey, very low saturation, faint dusty mint and pink tints only in the fog. Faded 1960s 16mm color film, heavy grain, dust, scratches, vignette, halation, thin lens crack lines. Extreme detail, photographic, dreadful and quiet. No text."}, {"id": "k10", "code": "K10", "name": "The mouth", "ref": "The mouth design sheet", "job": "2223fa4d-359f-4ddd-b81d-0a1cbb50d5c8", "prompt": "Edit the reference image. Keep exactly the same composition, mouth design (a sea-cave mouth of stone with broken stone teeth, no blood), palette and faded 1960s 16mm color film style. Do not change the design or style. Improve only realism and detail so it reads as a real photograph of a wet sea cave shot on film: hard dark granite and basalt, fracture planes, strata, barnacles, mussels, dripping kelp, seawater streaming over the stone teeth, deep black throat. NO flesh, no gums, no skin. Add cold sea fog and breath-like mist drifting out of the mouth and across the frame. Very low saturation, grain, dust, vignette, thin lens crack lines. No text."}], "extra": {"look": "Edit the reference image. Keep the creature exactly as it is: identical shape, anatomy, proportions, pose, face, surface texture and every detail, and keep the same composition, framing and camera angle. Do not redesign, beautify or add anything. Only change the color and mood: turn the black and white picture into a frame of faded 1960s 16mm color film with very low saturation. Rock stays dark grey and black, cloth stays dirty white with grey mold. Sky becomes flat lavender-grey or grey-violet, sea becomes dusty grey-mint, any sea foam gets a very faint pale pink and mint tint, fog picks up a faint dusty pink. Heavy film grain, dust specks, fine scratches, soft focus, dark vignette, gentle halation, lifted milky blacks, slight magenta-cyan shift. Dreamcore, liminal, quiet and uneasy. No glitter, no sparkle, no vivid color, no lamps, no text.", "bw_face": "A single frame of authentic 1960s 16mm black and white archival documentary footage, camera lying on a huge stone palm looking straight up. Through thick drifting fog looms an enormous, barely readable face of something that was once shaped like an old woman, made of rotten eroded sea rock. It is filthy and wrong: asymmetrical, sagging on one side like melted wax, crusted with dense clusters of barnacles and mussels, slimy black algae, hanging ropes of rotting kelp, mud and seawater dripping from every crack. There are no clear eyes, only two deep uneven hollows packed with barnacles and wet darkness, one much lower than the other, with a faint dull glint deep inside one of them. The mouth is a long crooked fissure in the rock, slightly open, leaking water. Most of the face is lost in fog and underexposure, the viewer has to search to recognize it as a face. Not beautiful, not human, an ancient thing from the sea. A single thin thread caught on a rock finger at the frame edge is hand-tinted red, the only color. Heavy film grain, scratches, dust, vignette, burnt film edge, soft focus. No text.", "bw_hanbok": "Creature design reference photograph, black and white, overcast flat light, plain foggy grey sea background. Full body, three-quarter front view of a colossal grotesque sea-rock giant inspired by a hunched old Korean woman, photographed like a real practical-effects sculpture. She wears the remains of an enormous traditional Korean white hemp hanbok (sambe): a short jeogori jacket with long ribbon ties and a huge wrap skirt, the coarse hemp weave clearly visible. The garment is ancient and ruined: torn into long hanging strips, split open over the hump, waterlogged and clinging to the stone body, blotched with black mold and mildew, green algae stains, mud, barnacles growing through the cloth, kelp tangled in the frayed hems, the skirt dragging into the sea like a tattered sail. Body: spine bent almost double, enormous lopsided hump tearing through the back of the jacket with a few dead twisted pine trees growing from it, small sunken head hanging low with no clear eyes, only barnacle-filled hollows and a crooked fissure mouth, arms far too long with extra joints coming out of shredded sleeves, long cracked stone fingers. Eroded black and grey sea rock, mussel crusts, slime, hanging rotting kelp hair. Extremely detailed tactile texture, sharp focus. No text.", "bw_hand": "A single frame of authentic 1960s 16mm black and white archival documentary footage, handheld first-person view tilted upward, wide-angle lens. A colossal stone hand reaches for the camera in a clawed grabbing pose seen from below and slightly to the side: the palm side is visible and turned toward the lens, four fingers bent at the knuckles and curling forward like talons, the thumb spread apart and hooking in from the right, exactly five digits. The hand fills ninety percent of the frame, fingertips larger than houses rushing toward the viewer with heavy motion blur, the frame is dark because the hand blocks the light, only thin gaps of pale foggy sky between the fingers. One finger is broken off halfway, a jagged raw stump. Surface: eroded black sea rock with deep cracked palm creases, thick barnacle and mussel crusts, slimy algae, hanging rotting kelp, torn nets, seawater and silt cascading down toward the lens, water drops and smears on the lens. The forearm rises into thick fog. Heavy film grain, scratches, dust, vignette, rounded film gate corners, the image slightly smeared as if the camera is being knocked. Terrifying overwhelming scale. No text.", "bw_mouth": "Black and white 1960s 16mm found footage frame, first person POV being lowered into the wide open mouth of a colossal sea-rock giant old woman, cracked lens with a spiderweb fracture in the lower left corner. The mouth fills the whole frame like the entrance of a sea cave: the rim is cracked granite lips crusted with barnacles and mussels, irregular broken stone teeth like wave-worn rock stacks and stalactites, some snapped off, with kelp and old fishing net caught between them. Inside: a wet tidal-cave throat, ribbed rock walls dripping seawater, anemones, sea squirts and barnacle colonies covering the palate, a huge grey tongue like a slab of slick seaweed-covered boulder, tide-pool water pooled around it, drowned objects half-buried in the slime: a rusted chisel, a straw sandal, rotted rope. The throat descends into total blackness. Steam of warm breath rolling out toward the lens. Dim light only from behind the camera. Heavy film grain, scratches, vignette. Practical-effects sculpture realism, extremely detailed tactile texture, grotesque, not gory, no blood. No text.", "dress": "Edit the first reference image. Keep the creature, her exact shape, anatomy, proportions, pose, face, rock texture, the composition, framing, camera angle, colors, film grain and mood exactly the same. The only change: dress her in the garment shown in the second reference image, the gigantic ruined white hemp Korean hanbok (short jeogori jacket with long ribbon ties and a huge wrap skirt, coarse weave), worn the same creature-like way: torn into long hanging strips, split open over the hump, waterlogged and clinging to the rock body, blotched with black and grey mold, barnacles growing through the cloth, kelp tangled in frayed hems, skirt dragging in the water. The cloth is dirty white, same low-saturation faded 16mm color film look as the first image. Do not change anything else. No text."}};
+const $ = s => document.querySelector(s), INTRO = 4.54;
+const main = $('#main'), film = $('#film');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the film: silent loop until asked, then from the top with sound */
+if (!reduce) main.play().catch(() => {});
+$('#snd').addEventListener('click', () => { main.muted = false; main.loop = false; main.currentTime = 0; main.controls = true; main.play(); film.classList.add('live'); });
+
+/* looping clips play only while on screen */
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 });
+document.querySelectorAll('video[data-auto]').forEach(v => io.observe(v));
+new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !main.paused && main.muted) main.pause(); else if (e.isIntersecting && main.muted && !reduce) main.play().catch(() => {}); }), { threshold: .1 }).observe(main);
+
+/* swap tiles on touch */
+document.querySelectorAll('.swap').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+function wireSwap(root) { root.querySelectorAll('.swap').forEach(b => b.addEventListener('click', () => b.classList.toggle('on'))); }
+
+/* prompts typed into the page from the record */
+document.querySelectorAll('pre[data-x]').forEach(p => p.textContent = DATA.extra[p.dataset.x]);
+document.querySelectorAll('pre[data-kf]').forEach(p => p.textContent = DATA.kfs.find(k => k.id === p.dataset.kf).prompt);
+
+/* previs beats */
+const BEATS = [[1,120,'Hiding in the reeds','Locked off between reed stalks, watching the laborers.','22 mm'],[121,216,'Zoom to the spout','Same spot, a rough zoom in on the water bursting from the rock.','24 to 90 mm'],[217,297,'Flinch','The roar. The camera drops 0.8 m and tilts down to his own feet.','14 mm'],[298,444,'The handprint','Lifts again and slowly pushes in on the handprint in the mud.','12 to 33 mm'],[445,540,'Boat in the pine','Pans 90° right and tilts up to the boat in the treetop.','30 to 21 mm'],[541,660,'Mago','Swings back to the sea. She is there, and she turns to look.','16 to 27 mm'],[661,708,'Camera dropped','Falls 1.2 m and comes to rest on its side. The lens crack starts here.','12 mm'],[709,827,'Grabbed','Snatched up, running, then lifted from 12 m to 36.5 m.',''],[828,899,'Swing round','No cut: an arc through the air toward her, down to 9 m.',''],[900,972,'The face','On her palm, looking up, creeping closer.','12 to 14 mm'],[973,1050,'Swallowed','The mouth opens and the camera is drawn in. Blackout.','']];
+$('#beats').innerHTML = BEATS.map(([a,b,n,d,l]) => `<tr><td class="f">${a} to ${b}</td><td class="bar"><i style="margin-left:${(a-1)/10.5}%;width:${(b-a+1)/10.5}%"></i></td><td class="k">${n}</td><td>${d}</td><td class="f">${l}</td></tr>`).join('');
+
+/* previs / final pairs */
+const PAIR_ALT = ['Laborers on the mudflat','The handprint','Camera on its side','Water bursting from the islet','Boat in the pine','The face','His own feet','Mago standing in the sea','The mouth'];
+$('#pairs').innerHTML = PAIR_ALT.map((t, i) => `<button class="swap" type="button"><img src="mago/pv/p${i+1}b.jpg" alt="${t}, final frame" loading="lazy"><img src="mago/pv/p${i+1}a.jpg" alt="" loading="lazy"></button>`).join('');
+wireSwap($('#pairs'));
+
+/* the chain */
+const chain = $('#chain'), kfBy = Object.fromEntries(DATA.kfs.map(k => [k.id, k]));
+chain.innerHTML = DATA.kfs.map((k, i) => `<button class="kf" type="button" data-kf="${k.id}"><img src="mago/kf/${k.id}.jpg" alt="${k.name}" loading="lazy">${k.code}</button>` + (DATA.segs[i] ? `<button class="sg" type="button" data-sg="${i}" aria-label="Segment ${i+1}"><b>${i+1}</b></button>` : '')).join('');
+const pimg = $('#pimg'), pvid = $('#pvid'); let range = null;
+pvid.addEventListener('timeupdate', () => { if (range && (pvid.currentTime >= range[1] || pvid.currentTime < range[0] - .3)) pvid.currentTime = range[0]; });
+function clear() { chain.querySelectorAll('.on,.end').forEach(e => e.classList.remove('on', 'end')); }
+function showSeg(i, play = true) {
+  const s = DATA.segs[i], a = kfBy[s.a], b = s.b && kfBy[s.b]; clear();
+  chain.querySelector(`[data-sg="${i}"]`).classList.add('on'); chain.querySelector(`[data-kf="${s.a}"]`).classList.add('end'); if (b) chain.querySelector(`[data-kf="${s.b}"]`).classList.add('end');
+  $('#ptitle').textContent = `Segment ${s.n} · ${a.name}` + (b ? ` → ${b.name}` : ' → black');
+  $('#pmeta').innerHTML = `<span>Starts on <b>${a.code}</b></span><span>${b ? `Ends on <b>${b.code}</b>` : 'No end frame'}</span><span>In the film <b>${s.len.toFixed(2)} s</b></span><span>Requested <b>${s.req} s</b></span><span>Job <b>${s.job.slice(0, 8)}</b></span>`;
+  $('#pfix').textContent = s.note; $('#pfix').hidden = false; $('#pprompt').textContent = s.prompt;
+  pimg.src = `mago/kf/${s.a}.jpg`; pimg.alt = a.name; pimg.style.display = '';
+  range = [INTRO + s.t + .15, INTRO + s.t + s.len - .12];
+  if (play && !reduce) { if (!pvid.src) pvid.src = 'mago/haemurok.mp4'; pvid.style.display = ''; const go = () => { pvid.currentTime = range[0]; pvid.play().catch(() => {}); }; pvid.readyState ? go() : pvid.addEventListener('loadedmetadata', go, { once: true }); }
+  else pvid.style.display = 'none';
+}
+function showKf(id) {
+  const k = kfBy[id]; clear(); chain.querySelector(`[data-kf="${id}"]`).classList.add('on');
+  range = null; pvid.pause(); pvid.style.display = 'none';
+  pimg.src = `mago/kf/${id}.jpg`; pimg.alt = k.name;
+  $('#ptitle').textContent = `Keyframe ${k.code} · ${k.name}`;
+  $('#pmeta').innerHTML = `<span>References <b>${k.ref}</b></span><span>Job <b>${k.job.slice(0, 8)}</b></span>`;
+  $('#pfix').hidden = true; $('#pprompt').textContent = k.prompt;
+}
+chain.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; touched = true; b.dataset.sg !== undefined ? showSeg(+b.dataset.sg) : showKf(b.dataset.kf); });
+let touched = false; showSeg(4, false);
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { if (!touched) showSeg(4); o.disconnect(); } }), { threshold: .4 }).observe($('#panel'));
+new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) pvid.pause(); else if (range && !reduce && pvid.src) pvid.play().catch(() => {}); }), { threshold: .1 }).observe($('#panel'));
+
+/* the eyes in the corner keep looking */
+const pupils = document.querySelectorAll('.pupil');
+addEventListener('pointermove', e => pupils.forEach(p => { const r = p.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); p.setAttribute('cx', (dx / d * 9 * k).toFixed(2)); p.setAttribute('cy', (dy / d * 4.2 * k).toFixed(2)); }), { passive: true });
+</script>
+</body>
+</html>
