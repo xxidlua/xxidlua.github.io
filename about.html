@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Seo Yea June (XXIDLUA)</title>
+<meta name="description" content="Seo Yea June (XXIDLUA), communication design student at Dankook University. Graphic, typography, UX UI.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Italiana&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+IDEA: the two small eyes beside "ABOUT ME" open into one. The designer's word is "to look", so the page is an eye drawn in the same stippled ink
+      as the portfolio chart, on the same paper. It watches the hand, and blinks. Everything about the person is set small beside it, like the
+      legend of a chart: who, where from, what was won, and how full each tool's line of ink is.
+COLOUR: paper #F3F0EA, ink #1C1A22, the card's purple #5A598B with #8A89C4 and #34335A.
+TYPE: Italiana for the name, a myeongjo serif for the one sentence that matters, Pretendard / Inter Tight small for the legend.
+*/
+:root{--ink:#1c1a22;--dim:#6f6a75;--pur:#5A598B;--line:rgba(28,26,34,.16);--sans:"Inter Tight","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--serif:"Noto Serif KR","Nanum Myeongjo",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#f3f0ea;color:var(--ink)}
+body{font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:radial-gradient(120% 70vh at 50% 40vh,#f6f3ee 0%,#f1ede6 60%,#ebe6dd 100%) no-repeat #ebe6dd}
+html[lang=ko] body{word-break:keep-all}
+html[lang=en] .ko,html[lang=ko] .en{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pur);outline-offset:3px}
+.corners{position:fixed;inset:0;z-index:25;pointer-events:none;color:#fff;mix-blend-mode:difference;font:500 15px/1.45 "Inter Tight",sans-serif;letter-spacing:.01em}
+.corner{position:absolute;pointer-events:auto}
+.tl{top:22px;left:25px}.tr{top:20px;right:27px;display:flex;align-items:center;gap:16px}.bl{bottom:22px;left:25px}.br{bottom:22px;right:27px}
+.corner a{text-decoration:none}.corner a:hover,.corner a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.lang{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.lang:hover{text-decoration:underline;text-underline-offset:3px}
+.eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
+.eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
+#grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.42;mix-blend-mode:multiply}
+
+.first{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,70px);padding:96px clamp(25px,6vw,110px) 80px;max-width:1500px;margin:0 auto}
+#eye{width:100%;aspect-ratio:1.55;display:block;cursor:pointer;touch-action:manipulation}
+.who h1{font:400 clamp(34px,3.6vw,54px)/1.05 "Italiana",var(--serif);letter-spacing:.005em}
+.who .alias{font-size:13.5px;color:var(--dim);margin-top:10px}
+.say{font:400 clamp(19px,1.7vw,25px)/1.6 var(--serif);margin-top:clamp(22px,3vw,40px);max-width:23em}
+html[lang=en] .say{font-family:"Italiana",var(--serif);font-size:clamp(22px,2vw,30px);line-height:1.34;max-width:19em}
+.facts{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:14px;line-height:1.55;max-width:34em}
+.facts dt{color:var(--dim)}.facts a{text-underline-offset:3px;text-decoration-thickness:1px}
+.facts small{color:var(--dim);font-size:inherit}
+
+.more{max-width:1500px;margin:0 auto;padding:0 clamp(25px,6vw,110px) 150px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(40px,7vw,120px);align-items:start}
+.more h2{font:400 clamp(24px,2.1vw,30px)/1.1 "Italiana",var(--serif);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+html[lang=ko] .more h2{font:600 21px/1.2 var(--serif)}
+.more h2::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a89c4,#5A598B 55%,#34335a);box-shadow:7px -5px 0 -3px #5A598B,-6px 6px 0 -3.4px #8a89c4,9px 6px 0 -3.6px #34335a}
+.list li{list-style:none;padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14.5px;line-height:1.5}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list span+span{color:var(--dim);white-space:nowrap;font-size:13.5px}
+.school{margin-top:clamp(40px,5vw,70px)}
+.skills{margin-top:clamp(0px,4vw,60px)}
+.sk{display:grid;grid-template-columns:104px 1fr 30px;align-items:center;gap:14px;padding:9px 0;font-size:14px}
+.sk b{font-weight:400}.sk i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.sk svg{width:100%;height:18px;display:block;overflow:visible}
+.sk circle{fill:#cfcad0;transition:fill .5s ease,r .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*16ms)}
+.sk.on circle.f{fill:var(--c)}
+.note{font-size:12.5px;color:var(--dim);margin-top:14px;max-width:44ch}
+footer{max-width:1500px;margin:0 auto;padding:0 clamp(25px,6vw,110px) 84px;font-size:14px;color:var(--dim)}
+footer a{color:var(--ink);text-underline-offset:3px}
+
+@media (max-width:900px){
+  .first{grid-template-columns:1fr;padding:92px 22px 50px;gap:10px;align-content:start}
+  #eye{aspect-ratio:1.5;max-width:520px;margin:0 auto}
+  .more{grid-template-columns:1fr;padding:0 22px 110px;gap:54px}.skills{margin-top:0}
+  footer{padding:0 22px 76px}
+}
+@media (max-width:600px){.corners{font-size:11.5px;letter-spacing:.03em}.tl{top:16px;left:16px}.tr{top:14px;right:16px;gap:9px}.bl{bottom:18px;left:16px}.br{bottom:18px;right:16px}.eyes svg{width:24px;height:14px}.sk{grid-template-columns:86px 1fr 26px;gap:10px}.list li{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){.sk circle{transition:none}}
+</style>
+</head>
+<body>
+<div class="corners">
+  <nav class="corner tl" aria-label="Work"><p><a href="portfolio.html">PORTFOLIO</a></p></nav>
+  <div class="corner tr"><span class="eyes" aria-hidden="true"><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg></span><button class="lang" id="lang" type="button" aria-label="Switch language"></button><a href="about.html" aria-current="page">ABOUT ME</a></div>
+  <div class="corner bl"><a href="index.html">XXIDLUA</a></div>
+  <div class="corner br">2026</div>
+</div>
+<canvas id="grain" aria-hidden="true"></canvas>
+
+<main>
+<section class="first">
+  <canvas id="eye" role="img" aria-label="An eye drawn in dots of ink. It follows the pointer."></canvas>
+  <div class="who">
+    <h1>Seo Yea June</h1>
+    <p class="alias"><span class="en">works as XXIDLUA</span><span class="ko">서예준 · XXIDLUA</span></p>
+    <p class="say"><span class="en">I take the small, ordinary moments that anyone might walk past, and make them into a wide and beautiful world.</span><span class="ko">누군가가 지나칠 수 있는 작고 하찮은 시간을 크고 아름다운 세상으로 만듭니다.</span></p>
+    <dl class="facts">
+      <dt><span class="en">Born</span><span class="ko">생년월일</span></dt><dd>2007. 11. 16</dd>
+      <dt><span class="en">Studies</span><span class="ko">소속</span></dt><dd><span class="en">Communication Design, Dankook University</span><span class="ko">단국대학교 커뮤니케이션디자인과</span></dd>
+      <dt><span class="en">Works in</span><span class="ko">분야</span></dt><dd><span class="en">Graphic, typography, UX UI</span><span class="ko">그래픽, 타이포그래피, UX UI</span></dd>
+      <dt><span class="en">Mail</span><span class="ko">메일</span></dt><dd><a href="mailto:xxidlua@gmail.com">xxidlua@gmail.com</a></dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/xxidlua_07/" target="_blank" rel="noopener">@xxidlua_07</a><br><a href="https://www.instagram.com/kr_mago/" target="_blank" rel="noopener">@kr_mago</a> <small><span class="en">the Mago film work</span><span class="ko">마고할미 작업 계정</span></small></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="more">
+  <div>
+    <h2><span class="en">Awards</span><span class="ko">수상</span></h2>
+    <ul class="list">
+      <li><span><span class="en">School emblem design competition, Daegu Semiconductor Meister High School</span><span class="ko">대구 반도체 마이스터 고등학교 교표 디자인 공모전</span></span><span><span class="en">Awarded</span><span class="ko">수상</span></span></li>
+      <li><span><span class="en">Busan International Design Competition, individual category</span><span class="ko">부산 국제 디자인 공모전 개인 부문</span></span><span><span class="en">Selected</span><span class="ko">입상</span></span></li>
+      <li><span><span class="en">My Dream speech contest, 2023 and 2024</span><span class="ko">나의 꿈 발표대회 2023 / 2024</span></span><span><span class="en">Awarded</span><span class="ko">수상</span></span></li>
+      <li><span><span class="en">SNS video competition, individual</span><span class="ko">SNS 영상 공모전 개인</span></span><span><span class="en">2nd place</span><span class="ko">2위</span></span></li>
+      <li><span><span class="en">Portfolio planning contest</span><span class="ko">포트폴리오 구상대회</span></span><span><span class="en">Awarded</span><span class="ko">수상</span></span></li>
+    </ul>
+    <div class="school">
+      <h2><span class="en">Schools</span><span class="ko">학력</span></h2>
+      <ul class="list">
+        <li><span><span class="en">Daegu Electronics Technical High School, Visual Design</span><span class="ko">대구전자공업고등학교 시각디자인과</span></span><span><span class="en">Graduated</span><span class="ko">졸업</span></span></li>
+        <li><span><span class="en">Dankook University, Communication Design</span><span class="ko">단국대학교 커뮤니케이션디자인과</span></span><span><span class="en">Enrolled</span><span class="ko">입학</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="skills">
+    <h2><span class="en">Tools</span><span class="ko">스킬</span></h2>
+    <div id="sk"></div>
+    <p class="note"><span class="en">Each line is a hundred points of ink. The dark ones are how far I trust myself with the tool.</span><span class="ko">한 줄은 100점 만점의 잉크입니다. 진한 점이 그 툴을 다루는 정도입니다.</span></p>
+  </div>
+</section>
+</main>
+<footer><a href="portfolio.html"><span class="en">See the portfolio</span><span class="ko">포트폴리오 보기</span></a></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sd = 20071116; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, gauss = () => { let u = 0; for (let i = 0; i < 6; i++) u += rnd(); return (u - 3) / 1.5; };
+
+/* language */
+let lang = 'en'; try { lang = localStorage.getItem('xx-lang') || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'); } catch (e) {}
+function applyLang() { document.documentElement.lang = lang; $('lang').textContent = lang === 'ko' ? 'ENGLISH' : '한국어'; document.title = lang === 'ko' ? '소개 · 서예준 (XXIDLUA)' : 'About · Seo Yea June (XXIDLUA)'; }
+$('lang').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('xx-lang', lang); } catch (e) {} applyLang(); }); applyLang();
+
+/* paper */
+(function () { const g0 = $('grain'), s = 256, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), im = g.createImageData(s, s), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = 228 + rnd() * 27 + (rnd() < .014 ? -38 : 0); d[i] = v; d[i + 1] = v - 1; d[i + 2] = v - 4; d[i + 3] = 255; } g.putImageData(im, 0, 0); g0.width = g0.height = 1; g0.style.background = `url(${c.toDataURL()}) 0 0/256px`; })();
+
+/* tools: a line of fifty dots, two points of ink each */
+const TOOLS = [['Illustrator', 90], ['Photoshop', 90], ['InDesign', 80], ['Midjourney', 70], ['Blender', 80], ['Higgsfield', 90], ['Claude', 95]], INK = ['#5A598B', '#5A598B', '#34335a', '#8a89c4', '#5A598B'];
+$('sk').innerHTML = TOOLS.map(([n, v]) => { let c = ''; for (let k = 0; k < 50; k++) { const on = k < Math.round(v / 2), r = on ? 2.1 + rnd() * 1.5 : 1.1 + rnd() * .5; c += `<circle class="${on ? 'f' : ''}" cx="${(k + .5) * 10 + gauss() * .9}" cy="${9 + gauss() * 1.3}" r="${r.toFixed(2)}" style="--k:${k};--c:${INK[rnd() * INK.length | 0]}"/>`; } return `<div class="sk"><b>${n}</b><svg viewBox="0 0 500 18" preserveAspectRatio="none" aria-hidden="true">${c}</svg><i>${v}</i></div>`; }).join('');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .6 }); document.querySelectorAll('.sk').forEach(e => io.observe(e));
+
+/* ---------- the eye ---------- */
+const cv = $('eye'), ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1;
+const P = []; // unit space: x in [-1,1], lids at y = ±B(x)
+const lid = (x, o) => .5 * o * Math.pow(Math.max(0, 1 - x * x), .62); // half-opening at x
+(function build() {
+  for (let k = 0; k < 2600; k++) { const x = (rnd() * 2 - 1) * Math.pow(rnd(), .12), up = rnd() < .6; P.push({ t: 'lid', x, up, j: gauss() * (up ? .016 : .011), a: .35 + rnd() * .6, r: .7 + rnd() * rnd() * 2.2, c: rnd() < .8 ? '#1c1a22' : '#34335a' }); }
+  for (let k = 0; k < 260; k++) { const x = (rnd() * 2 - 1) * .96, len = .04 + rnd() * .1; P.push({ t: 'lash', x, len, n: rnd(), a: .25 + rnd() * .5, r: .6 + rnd() * 1.1, c: '#1c1a22' }); }
+  for (let k = 0; k < 900; k++) P.push({ t: 'white', x: rnd() * 2 - 1, y: rnd() * 2 - 1, a: .05 + rnd() * .13, r: .6 + rnd() * 1.1, c: '#34335a' });
+  for (let k = 0; k < 4200; k++) { const an = rnd() * 6.283, rad = Math.sqrt(rnd()), streak = .5 + .5 * Math.sin(an * 23 + rad * 4); if (rad > .36 && rnd() > .25 + .75 * streak) { k--; continue; } const pk = rnd(); P.push({ t: 'iris', an, rad, a: .4 + rnd() * .55, r: .8 + rnd() * rnd() * 2.6, c: rad < .4 ? '#17131c' : pk < .2 ? '#8a89c4' : pk < .36 ? '#34335a' : '#5A598B' }); }
+  for (let k = 0; k < 420; k++) { const an = rnd() * 6.283; P.push({ t: 'rim', an, j: gauss() * .02, a: .5 + rnd() * .45, r: .8 + rnd() * 1.6, c: '#34335a' }); }
+})();
+let look = [0, 0], lookT = [0, 0], open = 1, blinkT = 0, blinkAt = 2.5, tm = 0, seen = false;
+function size() { const r = cv.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; }
+size(); addEventListener('resize', size);
+addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (innerWidth * .45)); lookT = [dx / d * k, dy / d * k]; seen = true; }, { passive: true });
+cv.addEventListener('click', () => { blinkT = .001; });
+function draw(now) {
+  const dt = Math.min(.05, (now - (draw.p || now)) / 1000); draw.p = now; tm += dt;
+  if (!seen && !reduce) lookT = [Math.sin(tm * .5) * .55, Math.sin(tm * .31) * .3];
+  look[0] += (lookT[0] - look[0]) * Math.min(1, dt * 6); look[1] += (lookT[1] - look[1]) * Math.min(1, dt * 6);
+  if (!reduce) { blinkAt -= dt; if (blinkAt < 0 && !blinkT) { blinkT = .001; blinkAt = 3.5 + Math.random() * 4; } }
+  if (blinkT) { blinkT += dt; const k = blinkT / .3; open = k < .5 ? 1 - Math.pow(k * 2, .7) : Math.pow((k - .5) * 2, 1.6); if (k >= 1) { blinkT = 0; open = 1; } open = Math.max(.02, open); }
+  ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H);
+  const A = Math.min(W * .47, H * .9), cx = W / 2, cy = H / 2, IR = A * .33, ix = look[0] * A * .34, iy = look[1] * A * .13, o = open;
+  const inside = (x, y) => { const u = (x - cx) / A; return Math.abs(u) < 1 && Math.abs(y - cy) < lid(u, o) * A * (y < cy ? 1.08 : .86); };
+  for (const p of P) { let x, y;
+    if (p.t === 'lid') { const h = lid(p.x, o) * A * (p.up ? 1.08 : .86); x = cx + p.x * A; y = cy + (p.up ? -1 : 1) * h + p.j * A * (p.up ? 1.5 : 1); }
+    else if (p.t === 'lash') { const h = lid(p.x, o) * A * 1.08, n = p.n * p.len * A * (.4 + .6 * o); x = cx + p.x * A + p.x * n * .5; y = cy - h - n; }
+    else if (p.t === 'white') { x = cx + p.x * A; y = cy + p.y * A * .5; if (!inside(x, y)) continue; if (Math.hypot(x - cx - ix, y - cy - iy) < IR) continue; }
+    else if (p.t === 'iris') { const wob = reduce ? 0 : Math.sin(tm * .7 + p.an * 5) * .012; x = cx + ix + Math.cos(p.an) * (p.rad + wob) * IR; y = cy + iy + Math.sin(p.an) * (p.rad + wob) * IR; if (!inside(x, y)) continue; const hx = x - (cx + ix - IR * .34), hy = y - (cy + iy - IR * .36); if (hx * hx + hy * hy < IR * IR * .022) continue; }
+    else { x = cx + ix + Math.cos(p.an) * (1 + p.j) * IR; y = cy + iy + Math.sin(p.an) * (1 + p.j) * IR; if (!inside(x, y)) continue; }
+    ctx.globalAlpha = p.a; ctx.fillStyle = p.c; const r = p.r * Math.max(.75, A / 330); ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); }
+  ctx.globalAlpha = 1; requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+const pupils = document.querySelectorAll('.pupil');
+addEventListener('pointermove', e => pupils.forEach(p => { const r = p.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); p.setAttribute('cx', (dx / d * 9 * k).toFixed(2)); p.setAttribute('cy', (dy / d * 4.2 * k).toFixed(2)); }), { passive: true });
+</script>
+</body>
+</html>
