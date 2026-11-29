@@ -171,7 +171,7 @@ if (document.fonts) document.fonts.load('600 19px "Pretendard Variable"', 'Busin
 /* ---------- the hand ---------- */
 function pick(px, py) { let best = null, bd = 1e9; for (const n of nodes) { if (n.kind !== 'main' && n.kind !== 'sub') continue; const [x, y, s] = n.s || [0, 0, 1], main = n.kind === 'main', r = main ? 118 * s : 24, d = Math.hypot(px - x, (py - y - (main ? 20 * s : 0)) * (main ? .7 : 1)); if (d < r && d < bd) { bd = d; best = n; } } return best; }
 const pts = new Map(); let pinch0 = 0, zoom0 = 1;
-cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (busy || fly) return; if (e.pointerType !== 'mouse') { const n = pick(e.clientX, e.clientY); hum(n ? (n.parent || n) : null); } dragging = true; moved = 0; last = [e.clientX, e.clientY]; vy = vp = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (busy || fly) return; if (e.pointerType !== 'mouse') { const n = pick(e.clientX, e.clientY); try { hum(n ? (n.parent || n) : null); } catch (err) {} } dragging = true; moved = 0; last = [e.clientX, e.clientY]; vy = vp = 0; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
 addEventListener('pointermove', e => {
   if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (!pinch0) { pinch0 = d; zoom0 = zoomT; } zoomT = Math.max(.6, Math.min(2.2, zoom0 * d / pinch0)); moved = 99; return; }
@@ -238,10 +238,10 @@ function startSound() {
   const wob = AC.createOscillator(), wg = AC.createGain(); wob.frequency.value = 5.2; wg.gain.value = 1.4; wob.connect(wg); humO.forEach(o => wg.connect(o.frequency)); wob.start();
   AC.resume().then(sndLabel); sndLabel();
 }
-const HUM = [82.41, 61.74, 98]; let humOn = null;
+const HUM = [82.41, 61.74, 98, 73.42, 55, 110], humF = n => HUM[n.i % HUM.length]; let humOn = null;
 function hum(n) { // n: a body, or null
   if (!AC || !humG || n === humOn) return; humOn = n; const t0 = AC.currentTime; humG.gain.cancelScheduledValues(t0); humG.gain.setValueAtTime(humG.gain.value, t0);
-  if (n) { humO.forEach((o, j) => { o.frequency.cancelScheduledValues(t0); o.frequency.setValueAtTime(HUM[n.i] * (j + 1) * .94, t0); o.frequency.exponentialRampToValueAtTime(HUM[n.i] * (j + 1), t0 + .35); }); humG.gain.linearRampToValueAtTime(.34, t0 + .22); }
+  if (n) { humO.forEach((o, j) => { o.frequency.cancelScheduledValues(t0); o.frequency.setValueAtTime(humF(n) * (j + 1) * .94, t0); o.frequency.exponentialRampToValueAtTime(humF(n) * (j + 1), t0 + .35); }); humG.gain.linearRampToValueAtTime(.34, t0 + .22); }
   else humG.gain.linearRampToValueAtTime(0, t0 + .55);
 }
 function whoosh() { if (!AC || AC.state !== 'running') return; const t0 = AC.currentTime, n = AC.sampleRate * 2.2, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
