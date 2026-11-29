@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAN · Seo Yea June (XXIDLUA)</title>
+<meta name="description" content="DAN, a drawing notebook app for art-school applicants: research, structure, visual design, logo, motion and launch. By Seo Yea June (XXIDLUA).">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="dan/sym.svg">
+<style>
+/*
+The page is the app icon, opened up: the icon's ivory ground with its two mint blooms drifting behind everything, and the ink D on top.
+On that ground the case study follows the app's own rules: ink type, one hairline, colour only where the app uses colour (the eight paint chips).
+Things move where the app moves: the phones rise once, one phone changes screens as you read, the survey bars fill, the wireframe wipes
+into the final screen under your finger, the prototypes play, the pencil grade turns as you drag.
+COLOUR: icon ground #F6F3EC, blooms #3FA585 and #9ED8C2, ink #171717, accent #3E7A5C, secondary #8E8C88, line #DEDCD8.
+TYPE: Pretendard only, as in the app.
+*/
+:root{--bg:#F6F3EC;--card:#F8F6F0;--ink:#171717;--dim:#8a8883;--line:rgba(23,23,23,.14);--acc:#3E7A5C;--sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;--pad:clamp(20px,6.6vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font:400 15.5px/1.7 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;word-break:keep-all}
+html[lang=en] .ko,html[lang=ko] .en{display:none!important}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+code{font:500 12px/1 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums}
+.corners{position:fixed;inset:0;z-index:25;pointer-events:none;color:#fff;mix-blend-mode:difference;font:500 15px/1.45 "Inter Tight",var(--sans);letter-spacing:.01em}
+.corner{position:absolute;pointer-events:auto}
+.tl{top:22px;left:25px}.tr{top:20px;right:27px;display:flex;align-items:center;gap:16px}.bl{bottom:22px;left:25px}.br{bottom:22px;right:27px}
+.corner a{text-decoration:none}.corner a:hover{text-decoration:underline}
+.lang{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.lang:hover{text-decoration:underline;text-underline-offset:3px}
+.eyes{display:flex;gap:4px}.eyes svg{width:33px;height:19px;overflow:visible}
+.eyes ellipse{fill:none;stroke:currentColor;stroke-width:1.3}.eyes circle{fill:currentColor}
+
+/* the icon's ground, drifting */
+.mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:var(--m,1)}
+.mesh i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.mesh i:nth-child(1){left:-12vw;top:-18vh;width:62vw;height:62vw;background:radial-gradient(circle,#3FA585 0,#3fa58500 68%);opacity:.55;animation:d1 13s ease-in-out infinite alternate}
+.mesh i:nth-child(2){right:-14vw;bottom:-22vh;width:66vw;height:66vw;background:radial-gradient(circle,#9ED8C2 0,#9ed8c200 68%);opacity:.75;animation:d2 12s ease-in-out infinite alternate}
+.mesh i:nth-child(3){left:38vw;top:30vh;width:34vw;height:34vw;background:radial-gradient(circle,#c8ead9 0,#c8ead900 70%);opacity:.5;animation:d3 15s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(9vw,7vh) scale(1.12)}}@keyframes d2{to{transform:translate(-8vw,-9vh) scale(.92)}}@keyframes d3{to{transform:translate(-12vw,10vh) scale(1.2)}}
+main{position:relative;z-index:1}
+.wrap,.sec,.info,.feat{max-width:1480px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;text-align:center}
+.mark{padding-top:clamp(84px,13vh,150px)}
+.sym{width:clamp(120px,15vw,210px);height:auto;margin:0 auto}
+h1{font:700 clamp(44px,5vw,72px)/1 var(--sans);letter-spacing:-.035em;margin-top:clamp(14px,2.4vh,26px)}
+.sub{color:#5d5c58;font-size:14.5px;margin-top:8px}
+.lead{font:600 clamp(18px,1.7vw,24px)/1.35 var(--sans);letter-spacing:-.03em;margin-top:clamp(16px,3vh,30px)}
+.mark>*{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.go .mark>*{opacity:1;transform:none}.go .mark>:nth-child(2){transition-delay:.12s}.go .mark>:nth-child(3){transition-delay:.2s}.go .mark>:nth-child(4){transition-delay:.3s}
+.phones{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:clamp(10px,2vw,30px);align-items:flex-start;height:clamp(200px,36vh,360px);width:max-content}
+.phones img{width:clamp(130px,17vw,250px);height:auto;filter:drop-shadow(0 26px 40px rgba(23,23,23,.2));transform:translateY(calc(110% + var(--i)*8%));transition:transform 1.25s cubic-bezier(.16,1,.3,1);transition-delay:calc(.35s + var(--i)*.09s);will-change:transform}
+.go .phones img{transform:translateY(calc(var(--o,0px) + var(--s,0px)))}
+.phones img:nth-child(2),.phones img:nth-child(3){--o:-34px}
+
+.info{padding-top:clamp(40px,8vh,90px)}
+.bar{display:grid;grid-template-columns:1.5fr 1fr .8fr 1.5fr;gap:clamp(16px,2.6vw,40px);border-top:1px solid var(--ink);padding-top:14px;font-size:14px;line-height:1.55}
+.bar dt{color:var(--dim);font-size:12.5px}
+.big{font:600 clamp(22px,2.7vw,40px)/1.42 var(--sans);letter-spacing:-.035em;max-width:24em;margin-top:clamp(60px,12vh,140px)}
+
+/* three verbs, one phone */
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(20px,6vw,100px);margin-top:clamp(70px,14vh,160px)}
+.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
+.fph{position:relative;height:min(80vh,760px);aspect-ratio:720/1532}
+.fph img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .45s ease,transform .6s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 30px 44px rgba(23,23,23,.2))}
+.fph img.on{opacity:1;transform:none}
+.fs{min-height:92vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s ease}
+.fs.on{opacity:1}
+.fs h2{font:700 clamp(38px,6vw,92px)/1.06 var(--sans);letter-spacing:-.05em}
+.fs p{margin-top:22px;font-size:clamp(16px,1.35vw,19px);line-height:1.65;max-width:24em}
+.fs .ev{font-size:14px;color:#5d5c58;border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.fs .ev b{font:700 26px/1 var(--sans);color:var(--acc);margin-right:3px;letter-spacing:-.03em}
+
+/* sections */
+.sec{padding-top:clamp(90px,18vh,200px)}
+.sh{border-top:1px solid var(--ink);padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(16px,4vw,60px);margin-bottom:clamp(36px,7vh,80px)}
+.date{color:var(--dim);font-size:13.5px;font-variant-numeric:tabular-nums}
+h2{font:700 clamp(28px,3.6vw,54px)/1.16 var(--sans);letter-spacing:-.045em}
+h3{font:600 15px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px}
+.p{font-size:16px;line-height:1.75;color:#33322f;max-width:33em}.p.sm{font-size:13.5px;color:#5d5c58;margin-top:14px}.p.wide{max-width:40em;margin-bottom:clamp(30px,6vh,60px)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}.g2.mid{align-items:center}
+.mt{margin-top:clamp(50px,10vh,110px)}
+figure{margin:0}figcaption{font-size:13.5px;color:#5d5c58;margin-top:12px;line-height:1.6;max-width:44em}
+.rounded{border-radius:14px;outline:1px solid var(--line);width:100%}
+.rise{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}.rise.in{opacity:1;transform:none}
+
+.brow{display:grid;grid-template-columns:minmax(0,13em) 1fr 2.6em;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}.brow:last-child{border-bottom:1px solid var(--line)}
+.bt{height:8px;border-radius:99px;background:rgba(23,23,23,.07);overflow:hidden}.bt b{display:block;height:100%;width:0;border-radius:99px;background:var(--acc);transition:width 1.1s cubic-bezier(.16,1,.3,1) .15s}
+.in .bt b{width:var(--w)}.brow em{font:300 26px/1 var(--sans);font-style:normal;text-align:right;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.inout{display:grid;grid-template-columns:1fr 1fr;gap:30px}.inout ul,.dec{list-style:none}.inout li,.dec li{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px}.inout li:last-child,.dec li:last-child{border-bottom:1px solid var(--line)}
+.inout .out li{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(23,23,23,.35)}
+.dec{margin-top:26px}
+
+.cmpw{justify-self:center;width:min(320px,74vw)}
+.cmp{position:relative;aspect-ratio:560/1212;border-radius:42px;overflow:hidden;box-shadow:0 0 0 8px #171717,0 30px 50px rgba(23,23,23,.2);background:#eee;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.cmp .w{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cbar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--acc)}.cbar::after{content:"";position:absolute;left:-14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px #f8f6f0}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cap2{display:flex;justify-content:space-between;color:var(--dim);font-size:12.5px;margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.tabs button{font:500 14px/1 var(--sans);padding:10px 16px;border-radius:99px;border:0;background:rgba(23,23,23,.07);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}.tabs button.on{background:var(--acc);color:#F8F6F0}
+
+.round{margin-bottom:clamp(40px,8vh,80px)}.rl{display:flex;gap:14px;align-items:baseline;font-size:14.5px;border-top:1px solid var(--line);padding:12px 0 16px}.rl b{font-weight:700}.rl em{margin-left:auto;font-style:normal;font-size:13px;color:var(--dim)}.rl em.no{color:#E8502E}.rl em.ok{color:var(--acc);font-weight:600}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}.r3 img,.r1{width:100%;border-radius:10px;outline:1px solid var(--line)}.rn{font-size:13.5px;color:#5d5c58;margin-top:12px}
+.chips{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 16px}.chips li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center}.chips i{grid-row:1/3;width:34px;height:34px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(23,23,23,.08)}.chips b{font:500 14px/1.3 var(--sans)}
+.chips.big{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}.chips.big li{display:block}.chips.big i{display:block;width:100%;height:auto;aspect-ratio:1.25;border-radius:12px;margin-bottom:10px;transition:transform .35s cubic-bezier(.16,1,.3,1)}.chips.big li:hover i{transform:translateY(-6px)}.chips.big b{display:block}
+
+.icon{width:clamp(110px,12vw,160px);height:auto;border-radius:22%;box-shadow:0 20px 40px rgba(23,23,23,.16);margin-bottom:28px}
+.strip,.mrow,.cards{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;margin:clamp(40px,8vh,80px) calc(var(--pad)*-1) 0;padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:thin}
+.strip figure{flex:none;width:min(520px,78vw);scroll-snap-align:center}.strip img{width:100%;border-radius:10px;outline:1px solid var(--line)}.strip b{font-weight:700;color:var(--ink);margin-right:8px}.strip em{display:block;font-style:normal;color:var(--acc)}
+.type{list-style:none}.type li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:10px 0;line-height:1.25}.type li:last-child{border-bottom:1px solid var(--line)}
+.komp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}.komp div{aspect-ratio:4/3;border-radius:14px;background:#EEEDEA;outline:1px solid var(--line);display:grid;place-items:center;padding:8%;overflow:hidden}.komp img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);margin-top:clamp(40px,8vh,80px)}.facts li{border-top:1px solid var(--ink);padding-top:14px;font-size:13.5px;color:#5d5c58;line-height:1.5}.facts b{display:block;font:300 clamp(40px,5vw,72px)/1 var(--sans);letter-spacing:-.05em;color:var(--ink);margin-bottom:12px}
+
+.mrow{margin-top:0}.mv{flex:none;width:clamp(200px,19vw,260px);scroll-snap-align:center}
+.vf{border-radius:30px;overflow:hidden;background:#171717;box-shadow:0 22px 40px rgba(23,23,23,.16)}.vf video{width:100%;height:100%;object-fit:cover}.vf.wide{border-radius:16px;aspect-ratio:1220/510}
+.mv b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.gr{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:34px;border-top:1px solid var(--line);padding-top:26px}.gr img{width:118px;height:auto}
+.gr output{font:700 40px/1 var(--sans);letter-spacing:-.04em;display:block;margin-bottom:14px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.promo video{width:min(340px,100%);border-radius:26px;background:#171717;box-shadow:0 22px 40px rgba(23,23,23,.16)}
+.cards img{flex:none;width:clamp(200px,20vw,280px);height:auto;border-radius:12px;outline:1px solid var(--line);scroll-snap-align:center}
+.prin{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,100px)}.prin li{border-top:1px solid var(--line);padding:18px 0 22px}.prin b{display:block;font:700 clamp(19px,1.7vw,24px)/1.3 var(--sans);letter-spacing:-.03em}.prin span{display:block;margin-top:6px;font-size:14.5px;color:#4a4946}
+.credit{font-size:13.5px;color:#5d5c58;max-width:44em;margin-top:clamp(40px,8vh,80px);border-top:1px solid var(--ink);padding-top:14px}
+.back{margin:30px 0 0;padding-bottom:110px;font-size:14px}
+
+@media (max-width:900px){
+  .bar{grid-template-columns:1fr 1fr}.g2,.sh{grid-template-columns:1fr}.sh{gap:6px}
+  .feat{grid-template-columns:1fr;gap:0}.stick{height:54vh;top:50px;z-index:0}.fph{height:48vh}
+  .fsteps{position:relative;z-index:1}.fs{min-height:100vh;justify-content:flex-end;padding-bottom:5vh}.fs>*{background:rgba(246,243,236,.9);box-shadow:0 0 0 10px rgba(246,243,236,.9)}
+  .chips.big{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}.chips.big b{font-size:12px}.chips.big code{font-size:10.5px}
+  .komp{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.prin{grid-template-columns:1fr}.r3{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{position:relative}.corners{position:absolute;font-size:11.5px;letter-spacing:.03em}.tl{top:16px;left:16px}.tr{top:14px;right:16px;gap:9px}.bl{bottom:18px;left:16px}.br{bottom:18px;right:16px}.eyes svg{width:24px;height:14px}
+  .phones img:nth-child(4){display:none}.phones img{width:31vw}.inout{grid-template-columns:1fr}.brow{grid-template-columns:minmax(0,9.5em) 1fr 2.4em;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){.mesh i{animation:none}.mark>*,.rise,.phones img,.fph img{transition:none}.rise,.mark>*{opacity:1;transform:none}.bt b{transition:none}}
+</style>
+</head>
+<body>
+<div class="corners">
+  <nav class="corner tl" aria-label="Work"><p><a href="portfolio.html">PORTFOLIO</a></p></nav>
+  <div class="corner tr"><span class="eyes" aria-hidden="true"><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg><svg viewBox="-17 -10 34 20"><ellipse rx="16" ry="9"/><circle r="3.4" class="pupil"/></svg></span><button class="lang" id="lang" type="button" aria-label="Switch language"></button><a href="about.html">ABOUT ME</a></div>
+  <div class="corner bl"><a href="index.html">XXIDLUA</a></div>
+  <div class="corner br">2026</div>
+</div>
+<div class="mesh" id="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+
+<section class="hero" id="top">
+  
+  <div class="mark">
+    <img class="sym" src="dan/sym.svg" alt="" width="1190" height="980">
+    <h1>DAN</h1>
+    <p class="sub"><span class="ko">미대 가는 그림 노트</span><span class="en">A drawing notebook for art-school applicants</span></p>
+    <p class="lead"><span class="ko">오늘의 그림과 피드백을 한 곳에</span><span class="en">Today's drawing and its feedback, in one place</span></p>
+  </div>
+  <div class="phones" aria-hidden="true"><img src="dan/p2.webp" width="720" height="1532" alt="" style="--i:0"><img src="dan/p0.webp" width="720" height="1532" alt="" style="--i:1"><img src="dan/p1.webp" width="720" height="1532" alt="" style="--i:2"><img src="dan/p3.webp" width="720" height="1532" alt="" style="--i:3"></div>
+</section>
+<section class="info">
+  <dl class="bar rise">
+    <div><dt><span class="ko">역할</span><span class="en">Role</span></dt><dd><span class="ko">기획 · UX 리서치 · UI · 모션 · 브랜드</span><span class="en">Planning · UX research · UI · Motion · Brand</span></dd></div>
+    <div><dt><span class="ko">기간</span><span class="en">When</span></dt><dd>2026. 10. 21 – 11. 23</dd></div>
+    <div><dt><span class="ko">플랫폼</span><span class="en">Platform</span></dt><dd>iOS · Android</dd></div>
+    <div><dt><span class="ko">상태</span><span class="en">Status</span></dt><dd><span class="ko">구글 플레이 비공개 테스트 · 베타 테스터 모집 중</span><span class="en">Closed testing on Google Play · recruiting beta testers</span></dd></div>
+  </dl>
+  <p class="big rise"><span class="ko">입시생은 학원에서 매일 그림을 그리고 강평을 듣습니다. 하지만 그림은 갤러리에 섞이고, 말로 들은 피드백은 잊히고, 기록은 메모장과 인스타와 노트에 흩어집니다.</span><span class="en">Applicants draw every day at their academy and sit through a critique. But the drawings get lost in the camera roll, the spoken feedback is forgotten, and the notes end up scattered across memo apps, Instagram and paper.</span></p>
+</section><section class="feat" id="feat"><div class="stick"><div class="fph"><img src="dan/p0.webp" alt="" width="720" height="1532" class="on"><img src="dan/p1.webp" alt="" width="720" height="1532" class=""><img src="dan/p3.webp" alt="" width="720" height="1532" class=""><img src="dan/p2.webp" alt="" width="720" height="1532" class=""></div></div><div class="fsteps"><div class="fs" data-i="0"><h2><span class="ko">남기고,</span><span class="en">Keep it,</span></h2><p><span class="ko">그림 위에 핀을 꽂고 한 줄씩 적습니다. 핀 색은 내가 정합니다.</span><span class="en">Pin a point on the drawing and write one line for it. You choose the pin colour.</span></p><p class="ev"><b>41</b><span class="ko">명이 원한 기능 · 그림 위 피드백 메모</span><span class="en"> of 61 asked for this · Feedback notes on the drawing</span></p></div><div class="fs" data-i="1"><h2><span class="ko">말로 들은 건 글로,</span><span class="en">what was said becomes text,</span></h2><p><span class="ko">강평을 녹음하면 받아 적어 줍니다. 펜으로 그림 위에 바로 표시할 수도 있습니다.</span><span class="en">Record the critique and it is written down for you. Or mark the drawing directly with the pen.</span></p><p class="ev"><span class="ko">음성 메모</span><span class="en">Voice memo</span></p></div><div class="fs" data-i="2"><h2><span class="ko">모으고,</span><span class="en">gather it,</span></h2><p><span class="ko">자주 받은 지적이 태그로 모여, 이번 달 내가 가장 많이 들은 말이 보입니다.</span><span class="en">The points you keep hearing collect under tags, so you can see what you were told most this month.</span></p><p class="ev"><b>38</b><span class="ko">명이 원한 기능 · 자주 받은 지적 모아 보기</span><span class="en"> of 61 asked for this · Repeated feedback, gathered</span></p></div><div class="fs" data-i="3"><h2><span class="ko">찾고.</span><span class="en">find it.</span></h2><p><span class="ko">그린 날이 달력에 쌓이고, 폴더 색이 캘린더 점과 핀까지 따라갑니다.</span><span class="en">Each day you draw stacks up on the calendar, and the folder colour follows through to its dots and pins.</span></p><p class="ev"><b>40</b><span class="ko">명이 원한 기능 · 날짜 · 주제 자동 정리</span><span class="en"> of 61 asked for this · Sorted by date and subject</span></p></div></div></section><section class="sec " id="research"><header class="sh rise"><p class="date">10. 21</p><h2><span class="ko">무엇을 만들지는 61명이 정했다</span><span class="en">Sixty-one applicants decided what to build</span></h2></header>
+<div class="g2"><div class="rise"><h3><span class="ko">가장 불편한 것</span><span class="en">What hurts most</span></h3><div class="bars"><div class="brow"><span><span class="ko">사진이 갤러리에 섞임</span><span class="en">Photos lost in the camera roll</span></span><div class="bt"><b style="--w:75.4%"></b></div><em data-n="46">0</em></div><div class="brow"><span><span class="ko">말로 들은 피드백을 잊음</span><span class="en">Spoken feedback forgotten</span></span><div class="bt"><b style="--w:44.3%"></b></div><em data-n="27">0</em></div><div class="brow"><span><span class="ko">기록이 흩어짐</span><span class="en">Records scattered</span></span><div class="bt"><b style="--w:41.0%"></b></div><em data-n="25">0</em></div></div></div>
+<div class="rise"><h3><span class="ko">원하는 기능</span><span class="en">What they asked for</span></h3><div class="bars"><div class="brow"><span><span class="ko">그림 위 피드백 메모</span><span class="en">Feedback notes on the drawing</span></span><div class="bt"><b style="--w:67.2%"></b></div><em data-n="41">0</em></div><div class="brow"><span><span class="ko">날짜 · 주제 자동 정리</span><span class="en">Sorted by date and subject</span></span><div class="bt"><b style="--w:65.6%"></b></div><em data-n="40">0</em></div><div class="brow"><span><span class="ko">자주 받은 지적 모아 보기</span><span class="en">Repeated feedback, gathered</span></span><div class="bt"><b style="--w:62.3%"></b></div><em data-n="38">0</em></div><div class="brow"><span><span class="ko">참고 자료 보관함</span><span class="en">A shelf for references</span></span><div class="bt"><b style="--w:59.0%"></b></div><em data-n="36">0</em></div></div></div></div>
+<div class="g2 mt"><p class="p rise"><span class="ko">구글 설문 18문항에 미대 입시생과 입시를 겪은 대학생 61명이 답했습니다. 기초디자인 56명, 학원에 주 5회 이상 가는 사람이 46명입니다. 매일 쓰겠다는 사람이 43명, 안 쓰겠다는 사람은 1명이었고 이유는 "AI가 내 그림을 학습할까 봐"였습니다. 그래서 개인정보 처리방침에 그림을 AI 학습에 쓰지 않는다고 적었습니다.</span><span class="en">Sixty-one applicants and students who had been through it answered an 18-question survey. 56 were in basic design and 46 went to their academy five or more days a week. 43 said they would use it daily; one said never, because "an AI might learn from my drawings". So the privacy policy states that drawings are not used to train AI.</span></p>
+<div class="inout rise"><div><h3><span class="ko">첫 버전에 넣은 것</span><span class="en">In the first version</span></h3><ul><li><span class="ko">촬영 후 자동 정리</span><span class="en">Sorting after the photo</span></li><li><span class="ko">그림 위 핀 · 펜 · 음성 메모</span><span class="en">Pins, pen and voice on the drawing</span></li><li><span class="ko">지적 태그 모아 보기</span><span class="en">Feedback tags, gathered</span></li><li><span class="ko">참고 자료 보관함</span><span class="en">A shelf for references</span></li></ul></div><div class="out"><h3><span class="ko">뺀 것</span><span class="en">Left out</span></h3><ul><li><span class="ko">AI 첨삭 · AI 요약</span><span class="en">AI critique and summary</span></li><li><span class="ko">D-day · 학원 일정</span><span class="en">D-day and timetables</span></li><li><span class="ko">커뮤니티</span><span class="en">Community</span></li><li><span class="ko">다크 모드</span><span class="en">Dark mode</span></li></ul></div></div></div></section><section class="sec " id="structure"><header class="sh rise"><p class="date">10. 28</p><h2><span class="ko">뼈대에서 화면으로</span><span class="en">From skeleton to screen</span></h2></header>
+<div class="g2 mid"><div class="cmpw rise"><div class="cmp" id="cmp"><img id="cf" src="dan/f0.webp" alt="" width="560" height="1212"><img id="cw" class="w" src="dan/w0.webp" alt="" width="560" height="1212"><span class="cbar"></span><input type="range" min="0" max="100" value="50" aria-label="Wireframe to final screen"></div><p class="cap2"><span><span class="ko">와이어프레임</span><span class="en">Wireframe</span></span><span><span class="ko">좌우로 끌기</span><span class="en">Drag</span></span><span><span class="ko">최종 화면</span><span class="en">Final</span></span></p></div>
+<div class="rise"><div class="tabs" id="ctabs" role="tablist"><button type="button" role="tab" data-k="0" class="on"><span class="ko">HOME</span><span class="en">HOME</span></button><button type="button" role="tab" data-k="1" class=""><span class="ko">기록 상세</span><span class="en">Record</span></button><button type="button" role="tab" data-k="2" class=""><span class="ko">피드백 노트</span><span class="en">Feedback notes</span></button><button type="button" role="tab" data-k="3" class=""><span class="ko">폴더</span><span class="en">Folders</span></button></div>
+<p class="p"><span class="ko">하단 탭은 HOME, 작업 기록, 새 기록, 피드백 노트, 참고 자료 다섯 개입니다. 핵심 화면 14개를 와이어프레임으로 먼저 잡았습니다.</span><span class="en">There are five tabs: Home, Records, New, Feedback notes and References. Fourteen key screens were drawn as wireframes first.</span></p>
+<ul class="dec"><li><span class="ko">폴더는 학생이 직접 만든다. 유형, 주제, 대학별 등 내 방식대로</span><span class="en">Students make their own folders, by type, subject or school</span></li><li><span class="ko">자동 정리는 "제안 + 수정"으로</span><span class="en">Auto-sorting is a suggestion you can edit</span></li><li><span class="ko">복습 노트를 피드백 노트 맨 위로</span><span class="en">The review note sits at the top of feedback notes</span></li><li><span class="ko">메뉴 이름은 "~하기" 대신 짧은 명사</span><span class="en">Menu names are short nouns, not verbs</span></li><li><span class="ko">촬영 뒤에는 바로 편집이 아니라 확인 화면</span><span class="en">After a photo comes a check screen, not the editor</span></li></ul></div></div></section><section class="sec " id="concept"><header class="sh rise"><p class="date">10. 28</p><h2><span class="ko">세 번 만에 "물감 칩"</span><span class="en">"Paint chips", on the third try</span></h2></header>
+<div class="rounds">
+<div class="round rise"><p class="rl"><b><span class="ko">1차</span><span class="en">Round 1</span></b><span class="ko">흑연 · 아카이브 · 작업실</span><span class="en">Graphite · Archive · Studio</span><em class="no"><span class="ko">전부 반려</span><span class="en">All rejected</span></em></p><div class="r3"><img src="dan/c0.webp" loading="lazy" alt=""><img src="dan/c1.webp" loading="lazy" alt=""><img src="dan/c2.webp" loading="lazy" alt=""></div><p class="rn"><span class="ko">색감이 가장 아쉬웠고 레이아웃과 아이콘도 마음에 들지 않았습니다.</span><span class="en">The colour was the weakest part, and the layout and icons were not right either.</span></p></div>
+<div class="round rise"><p class="rl"><b><span class="ko">2차</span><span class="en">Round 2</span></b><span class="ko">컬러 블록 · 라이트룸 아카이브 · 손글씨 라벨</span><span class="en">Colour block · Lightroom archive · Handwritten label</span><em><span class="ko">셋을 하나로</span><span class="en">Merged into one</span></em></p><div class="r3"><img src="dan/c3.webp" loading="lazy" alt=""><img src="dan/c4.webp" loading="lazy" alt=""><img src="dan/c5.webp" loading="lazy" alt=""></div><p class="rn"><span class="ko">직접 모은 레퍼런스 세 묶음에서 출발했습니다. 베낀 티가 나지 않게 느낌만 가져오기로 했습니다.</span><span class="en">These started from three sets of references I collected, taking only the feeling so nothing reads as copied.</span></p></div>
+<div class="round rise"><p class="rl"><b><span class="ko">통합</span><span class="en">Merged</span></b><span class="ko">물감 칩</span><span class="en">Paint chips</span><em class="ok"><span class="ko">확정</span><span class="en">Final</span></em></p><img class="r1" src="dan/c6.webp" loading="lazy" alt=""></div>
+</div>
+<div class="g2 mt"><div class="rise"><h3><span class="ko">색은 폴더에만</span><span class="en">Colour belongs to folders only</span></h3><p class="p"><span class="ko">바탕은 종이 회색입니다. 폴더 색은 실제 물감 이름 여덟 가지이고, 그 색이 캘린더 점과 피드백 핀까지 따라갑니다. 색만 보고 어느 폴더의 그림인지 압니다.</span><span class="en">The ground is paper grey. Folder colours are eight real paint names, and each colour follows through to calendar dots and feedback pins, so the colour alone tells you which folder a drawing is in.</span></p></div>
+<ul class="chips big rise"><li class=""><i style="background:#E8502E"></i><b><span class="ko">버밀리언</span><span class="en">Vermilion</span></b><code>#E8502E</code></li><li class=""><i style="background:#EFB73E"></i><b><span class="ko">옐로 오커</span><span class="en">Yellow ochre</span></b><code>#EFB73E</code></li><li class=""><i style="background:#3550C4"></i><b><span class="ko">코발트</span><span class="en">Cobalt</span></b><code>#3550C4</code></li><li class=""><i style="background:#8DB7DC"></i><b><span class="ko">세룰리안</span><span class="en">Cerulean</span></b><code>#8DB7DC</code></li><li class=""><i style="background:#1FAE84"></i><b><span class="ko">민트</span><span class="en">Mint</span></b><code>#1FAE84</code></li><li class=""><i style="background:#EAA7B5"></i><b><span class="ko">로즈</span><span class="en">Rose</span></b><code>#EAA7B5</code></li><li class=""><i style="background:#B88A5E"></i><b><span class="ko">로 시에나</span><span class="en">Raw sienna</span></b><code>#B88A5E</code></li><li class=""><i style="background:#4A5260"></i><b><span class="ko">페인즈 그레이</span><span class="en">Payne's grey</span></b><code>#4A5260</code></li></ul></div></section><section class="sec " id="logo"><header class="sh rise"><p class="date">10. 28 – 11. 05</p><h2><span class="ko">열세 번, 그리고 손으로 그린 D</span><span class="en">Thirteen rounds, then a D drawn by hand</span></h2></header>
+<div class="g2 mid"><figure class="rise"><img class="rounded" src="dan/sketch.webp" loading="lazy" alt="Purple pen sketch of the letter D with dots trailing off"><figcaption><span class="ko">보라색 펜으로 그린 스케치 원본</span><span class="en">The original sketch, in purple pen</span></figcaption></figure>
+<div class="rise"><img class="icon" src="dan/icon.webp" alt="DAN app icon" width="512" height="512"><p class="p"><span class="ko">이름은 MARGIN, 덧칠을 거쳐 DAN(단)이 됐습니다. 그린 날이 쌓여 한 단, 한 단 올라간다는 뜻입니다. 가장 중요한 기준은 깔끔함과 모더니즘이어서 붓결, 손떨림, 형광, 발광은 모두 뺐습니다. 최종안의 출발점은 AI 시안이 아니라 제 손 스케치였고, 점 서너 개는 하나로 줄였습니다.</span><span class="en">The name went from MARGIN to Deotchil to DAN: each day you draw is one more step (dan) up. Cleanliness and modernism came first, so brush grain, wobble, neon and glow all went. The final mark started from my own hand sketch rather than a generated option, and its three or four dots became one.</span></p></div></div>
+<div class="strip rise" tabindex="0"><figure><img src="dan/l0.webp" loading="lazy" alt=""><figcaption><b><span class="ko">1차</span><span class="en">R1</span></b><span class="ko">계단, 묶음, 물감 칩</span><span class="en">Steps, bundle, paint chip</span><em><span class="ko">"미술·입시와 엮어야"</span><span class="en">"Tie it to art and admissions"</span></em></figcaption></figure><figure><img src="dan/l1.webp" loading="lazy" alt=""><figcaption><b><span class="ko">3차</span><span class="en">R3</span></b><span class="ko">물감 번짐, 펜 선</span><span class="en">Paint bleed, pen line</span><em><span class="ko">배경이 탁함</span><span class="en">Ground too muddy</span></em></figcaption></figure><figure><img src="dan/l2.webp" loading="lazy" alt=""><figcaption><b><span class="ko">7차</span><span class="en">R7</span></b><span class="ko">세 겹 곡선</span><span class="en">Three curves</span><em><span class="ko">붓 획 질감은 거부, "깔끔하게"</span><span class="en">No brush texture: "keep it clean"</span></em></figcaption></figure><figure><img src="dan/l3.webp" loading="lazy" alt=""><figcaption><b><span class="ko">8차</span><span class="en">R8</span></b><span class="ko">영문 DAN, D 여섯 가지</span><span class="en">DAN in Latin, six Ds</span></figcaption></figure><figure><img src="dan/l4.webp" loading="lazy" alt=""><figcaption><b><span class="ko">9차</span><span class="en">R9</span></b><span class="ko">한 줄 루프, 점 12개</span><span class="en">One-line loop, twelve dots</span></figcaption></figure><figure><img src="dan/l5.webp" loading="lazy" alt=""><figcaption><b><span class="ko">10차</span><span class="en">R10</span></b><span class="ko">물감 짠 모양 D 열 개</span><span class="en">Ten squeezed-paint Ds</span></figcaption></figure><figure><img src="dan/l6.webp" loading="lazy" alt=""><figcaption><b><span class="ko">11차</span><span class="en">R11</span></b><span class="ko">직접 스케치한 D를 벡터로</span><span class="en">My own sketch, vectorised</span></figcaption></figure><figure><img src="dan/l7.webp" loading="lazy" alt=""><figcaption><b><span class="ko">13차</span><span class="en">R13</span></b><span class="ko">스케치를 기하 도형으로</span><span class="en">The sketch as geometry</span></figcaption></figure></div></section><section class="sec " id="system"><header class="sh rise"><p class="date">10. 28 – 11. 05</p><h2><span class="ko">79화면을 받치는 규칙</span><span class="en">The rules under 79 screens</span></h2></header>
+<div class="g2"><div class="rise"><h3><span class="ko">기본 색</span><span class="en">Base colours</span></h3><ul class="chips"><li class=""><i style="background:#EEEDEA"></i><b><span class="ko">바탕</span><span class="en">Ground</span></b><code>#EEEDEA</code></li><li class=""><i style="background:#F8F6F0"></i><b><span class="ko">흰색</span><span class="en">White</span></b><code>#F8F6F0</code></li><li class=""><i style="background:#1C1C1E"></i><b><span class="ko">먹색</span><span class="en">Ink</span></b><code>#1C1C1E</code></li><li class=""><i style="background:#8E8C88"></i><b><span class="ko">보조 글자</span><span class="en">Secondary text</span></b><code>#8E8C88</code></li><li class=""><i style="background:#DEDCD8"></i><b><span class="ko">선</span><span class="en">Line</span></b><code>#DEDCD8</code></li><li class=""><i style="background:#E2E0DC"></i><b><span class="ko">칩 회색</span><span class="en">Chip grey</span></b><code>#E2E0DC</code></li><li class=""><i style="background:#3E7A5C"></i><b><span class="ko">강조</span><span class="en">Accent</span></b><code>#3E7A5C</code></li></ul><p class="p sm"><span class="ko">순백 대신 #F8F6F0, 순검정 대신 #030303을 씁니다. 처음 강조색은 주황이었고 초록으로 바꿨습니다.</span><span class="en">#F8F6F0 stands in for pure white and #030303 for pure black. The accent began as orange and became green.</span></p></div>
+<div class="rise"><h3><span class="ko">글자 크기</span><span class="en">Type scale</span></h3><ul class="type"><li><span style="font-size:34px;font-weight:700"><span class="ko">큰 제목</span><span class="en">Large title</span></span><code>34 · Bold</code></li><li><span style="font-size:24px;font-weight:700"><span class="ko">제목 1</span><span class="en">Title 1</span></span><code>24 · Bold</code></li><li><span style="font-size:20px;font-weight:700"><span class="ko">제목 2</span><span class="en">Title 2</span></span><code>20 · Bold</code></li><li><span style="font-size:17px;font-weight:700"><span class="ko">소제목</span><span class="en">Subtitle</span></span><code>17 · Bold</code></li><li><span style="font-size:15px;font-weight:500"><span class="ko">본문</span><span class="en">Body</span></span><code>15 · Medium</code></li><li><span style="font-size:13px;font-weight:500"><span class="ko">캡션</span><span class="en">Caption</span></span><code>13 · Medium</code></li><li><span style="font-size:11.5px;font-weight:500"><span class="ko">작은 캡션</span><span class="en">Small caption</span></span><code>11.5 · Medium</code></li></ul><p class="p sm"><span class="ko">글꼴은 Pretendard 하나입니다. 손글씨체는 쓰지 않습니다.</span><span class="en">One typeface, Pretendard. No handwriting faces.</span></p></div></div>
+<h3 class="mt rise"><span class="ko">컴포넌트</span><span class="en">Components</span></h3><div class="komp rise"><div><img src="dan/k00.webp" loading="lazy" alt=""></div><div><img src="dan/k06.webp" loading="lazy" alt=""></div><div><img src="dan/k12.webp" loading="lazy" alt=""></div><div><img src="dan/k03.webp" loading="lazy" alt=""></div><div><img src="dan/k04.webp" loading="lazy" alt=""></div><div><img src="dan/k17.webp" loading="lazy" alt=""></div><div><img src="dan/k11.webp" loading="lazy" alt=""></div><div><img src="dan/k07.webp" loading="lazy" alt=""></div><div><img src="dan/k16.webp" loading="lazy" alt=""></div></div>
+<ul class="facts rise"><li><b>79</b><span class="ko">피그마에 편집 가능한 레이어로 만든 화면</span><span class="en">screens as editable Figma layers</span></li><li><b>18</b><span class="ko">권한 거절, 오프라인, 빈 상태 등 상태 화면 섹션</span><span class="en">sections of state screens: denied, offline, empty</span></li><li><b>123</b><span class="ko">하단 탭 바 컴포넌트가 쓰인 곳</span><span class="en">places the tab bar component is used</span></li><li><b>0</b><span class="ko">갈 곳 없는 연결 (버튼 2,914개 점검)</span><span class="en">dead links, across 2,914 buttons checked</span></li></ul></section><section class="sec " id="motion"><header class="sh rise"><p class="date">11. 04 – 11. 11</p><h2><span class="ko">손을 따라오는 모션</span><span class="en">Motion that follows the hand</span></h2></header>
+<p class="p wide rise"><span class="ko">"단계식 모션은 손을 못 따라와서 싫다. 스크롤로 해야 하는 건 전부 스크롤로." 이 원칙으로 시안을 직접 조작하며 골랐습니다. 아래는 실제로 만져본 시안의 녹화입니다.</span><span class="en">"Stepped motion can't keep up with the hand. Whatever should scroll, scrolls." Options were chosen by operating them under that rule. These are recordings of the prototypes in use.</span></p>
+<div class="mrow rise" tabindex="0">
+<figure class="mv"><div class="vf" style="aspect-ratio:406/796"><video src="dan/sheets.mp4" poster="dan/sheets.jpg" muted loop playsinline preload="none"></video></div><figcaption><b><span class="ko">바텀 시트</span><span class="en">Bottom sheets</span></b><span><span class="ko">모든 시트가 같은 동작. 손잡이를 끌고, 끝까지 내리면 그림만 남음</span><span class="en">Every sheet behaves the same: drag the handle; all the way down leaves only the drawing</span></span></figcaption></figure>
+<figure class="mv"><div class="vf" style="aspect-ratio:324/774"><video src="dan/folder.mp4" poster="dan/folder.jpg" muted loop playsinline preload="none"></video></div><figcaption><b><span class="ko">폴더 열기</span><span class="en">Opening a folder</span></b><span><span class="ko">시안 A~F 중 F "제자리에서 덮기". 누른 카드가 바로 올라가며 덮음</span><span class="en">Option F of six, "cover in place": the card you press rises and covers</span></span></figcaption></figure>
+<figure class="mv"><div class="vf" style="aspect-ratio:438/856"><video src="dan/home.mp4" poster="dan/home.jpg" muted loop playsinline preload="none"></video></div><figcaption><b><span class="ko">HOME 그림 넘김</span><span class="en">Home card slide</span></b><span><span class="ko">하프톤 번짐은 반려, 옆으로 슬라이드. 진행 바도 뺌</span><span class="en">Halftone dissolve rejected for a sideways slide; the progress bar went too</span></span></figcaption></figure>
+<figure class="mv"><div class="vf" style="aspect-ratio:438/876"><video src="dan/edit.mp4" poster="dan/edit.jpg" muted loop playsinline preload="none"></video></div><figcaption><b><span class="ko">사진 편집 바</span><span class="en">Photo edit bar</span></b><span><span class="ko">꾸미기가 아니라 실물 색 복원용. 0 근처는 0에 붙음</span><span class="en">For restoring true colour, not decoration; near zero it snaps to zero</span></span></figcaption></figure>
+<figure class="mv"><div class="vf" style="aspect-ratio:438/840"><video src="dan/pinch.mp4" poster="dan/pinch.jpg" muted loop playsinline preload="none"></video></div><figcaption><b><span class="ko">갤러리 핀치</span><span class="en">Gallery pinch</span></b><span><span class="ko">두 손가락으로 1열에서 10열까지</span><span class="en">Two fingers, from one column to ten</span></span></figcaption></figure>
+</div></section><section class="sec " id="grade"><header class="sh rise"><p class="date">11. 10 – 11. 11</p><h2><span class="ko">매일 오게 하는 것</span><span class="en">A reason to come back daily</span></h2></header>
+<div class="g2 mid"><div class="rise"><h3><span class="ko">연필 등급 10H – 12B</span><span class="en">Pencil grades, 10H to 12B</span></h3><p class="p"><span class="ko">연필 심 등급 24단계입니다. 아이언, 그랜드마스터 같은 게임식 이름은 쓰지 않았습니다. 출석은 +10, 그림 기록은 +20이고, 매일 출석하고 한 장씩 그리면 12B까지 364일이 걸립니다. 배지 모양은 30종 넘게 그린 끝에 흑연 원석으로 정했습니다.</span><span class="en">Twenty-four steps of pencil lead, with no game-style rank names. Showing up earns 10 and a drawing 20, so a drawing a day reaches 12B in 364 days. After more than thirty badge shapes, raw graphite won.</span></p>
+<div class="gr"><img id="gimg" src="dan/b00.webp" alt="" width="162" height="171"><div><output id="gname">10H</output><input id="grange" type="range" min="0" max="23" value="0" aria-label="Pencil grade"><p class="cap2"><span>10H</span><span><span class="ko">끌어서 등급 올리기</span><span class="en">Drag to level up</span></span><span>12B</span></p></div></div></div>
+<figure class="rise"><div class="vf wide"><video src="dan/level.mp4" poster="dan/level.jpg" muted loop playsinline preload="none"></video></div><figcaption><span class="ko">등급 오름 모션. 높은 등급일수록 화려하게, 다섯 단계로 나눔</span><span class="en">Level-up motion, in five tiers that grow richer with rank</span></figcaption></figure></div>
+<figure class="rise mt"><img class="rounded" src="dan/att.webp" loading="lazy" alt=""><figcaption><span class="ko">첫 화면 출석. 칸 하나가 그 달의 하루이고, 오늘 칸을 누르면 물감이 차오릅니다. 물감 색은 내 지역의 실제 날씨입니다 (맑음은 옐로 오커, 비는 코발트, 눈은 세룰리안).</span><span class="en">Attendance on the first screen. Each cell is a day of the month; press today and paint fills it. The paint colour is the real weather where you are: yellow ochre for clear, cobalt for rain, cerulean for snow.</span></figcaption></figure></section><section class="sec " id="launch"><header class="sh rise"><p class="date">11. 05 – 11. 23</p><h2><span class="ko">실제 앱, 그리고 알리기</span><span class="en">A real app, and telling people</span></h2></header>
+<div class="g2 mid"><figure class="rise promo"><video src="dan/promo.mp4" poster="dan/promo.jpg" controls playsinline preload="none"></video><figcaption><span class="ko">홍보 영상 27초 (소리 있음). 스타일 시안 네 편은 "앱 디자인이 하나도 안 나온다"는 이유로 버리고 실제 화면 중심으로 다시 만들었습니다.</span><span class="en">Promo film, 27 seconds, with sound. Four style-led cuts were dropped because "none of the app shows", and it was remade around the real screens.</span></figcaption></figure>
+<div class="rise"><p class="p"><span class="ko">Expo(React Native)로 만들었고, 폰에 먼저 저장한 뒤 Supabase(서울)에 백업합니다. 카카오, 구글, 이메일, 애플 로그인을 붙였고 아이폰 실기기에서 버그를 고쳤습니다. 서명 빌드 1.0.1을 구글 플레이 비공개 테스트에 올렸고 베타 테스터를 모집하고 있습니다.</span><span class="en">Built with Expo (React Native); records save to the phone first and back up to Supabase in Seoul. Kakao, Google, email and Apple sign-in are in, and bugs were fixed on a real iPhone. Signed build 1.0.1 is in closed testing on Google Play, and beta testers are being recruited.</span></p>
+<ul class="dec"><li><span class="ko">"강평은 흘려듣지 않게, 그림은 잃어버리지 않게"</span><span class="en">"So critiques aren't half-heard and drawings aren't lost"</span></li><li><span class="ko">작품이 움직이는 AI 영상은 쓰지 않음</span><span class="en">No AI video that makes the artwork move</span></li><li><span class="ko">폰 화면 속 그림은 직접 그린 기초디자인 작품</span><span class="en">The drawings on screen are my own basic-design work</span></li></ul></div></div>
+<div class="cards rise" tabindex="0"><img src="dan/n01.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n02.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n03.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n04.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n05.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n06.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n07.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n08.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n09.webp" loading="lazy" alt="" width="640" height="800"><img src="dan/n10.webp" loading="lazy" alt="" width="640" height="800"></div></section><section class="sec last" id="principles"><header class="sh rise"><p class="date"><span class="ko">정리</span><span class="en">In short</span></p><h2><span class="ko">여섯 가지 원칙</span><span class="en">Six principles</span></h2></header>
+<ol class="prin rise"><li><b><span class="ko">그림이 주인공</span><span class="en">The drawing leads</span></b><span><span class="ko">앱 UI는 종이 회색과 먹색으로 물러나고, 색은 폴더와 그림에만</span><span class="en">The UI steps back into paper grey and ink; colour is for folders and drawings</span></span></li><li><b><span class="ko">물감에서 온 색</span><span class="en">Colour from paint</span></b><span><span class="ko">폴더 색이 실제 물감 이름이고 캘린더 점과 핀까지 이어짐</span><span class="en">Folder colours are real paint names and carry through to dots and pins</span></span></li><li><b><span class="ko">깔끔함과 모더니즘</span><span class="en">Clean and modern</span></b><span><span class="ko">칼각 정렬, 평면 단색, 장식 질감 없음</span><span class="en">Hard alignment, flat colour, no decorative texture</span></span></li><li><b><span class="ko">손을 따라오는 모션</span><span class="en">Motion follows the hand</span></b><span><span class="ko">단계식 대신 스크롤과 끌기, 모든 시트는 같은 동작</span><span class="en">Scroll and drag instead of steps; every sheet behaves alike</span></span></li><li><b><span class="ko">근거 있는 기능 범위</span><span class="en">Scope with evidence</span></b><span><span class="ko">설문 61명의 득표로 핵심 기능을 정함</span><span class="en">Core features set by the votes of 61 people</span></span></li><li><b><span class="ko">빼는 결정</span><span class="en">Deciding what to cut</span></b><span><span class="ko">D-day, 다크 모드, 페이스북 로그인, AI 요약, 진행 바를 뺌</span><span class="en">D-day, dark mode, Facebook sign-in, AI summary and the progress bar all went</span></span></li></ol>
+<p class="credit rise"><span class="ko">기획, UX 리서치, UI·모션·브랜드 디자인과 단계마다의 방향·최종 결정은 직접 했습니다. 시안 제작, 개발, 광고 제작의 실행은 AI(Claude)와 함께 했습니다.</span><span class="en">Planning, UX research, UI, motion and brand design, and the direction and final call at every step, were mine. Producing options, development and ad production were carried out together with AI (Claude).</span></p>
+<p class="back"><a href="portfolio.html"><span class="ko">포트폴리오로 돌아가기</span><span class="en">Back to the portfolio</span></a></p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = 'en'; try { lang = localStorage.getItem('xx-lang') || ((navigator.language || '').startsWith('ko') ? 'ko' : 'en'); } catch (e) {}
+function applyLang() { document.documentElement.lang = lang; $('lang').textContent = lang === 'ko' ? 'ENGLISH' : '한국어'; }
+$('lang').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('xx-lang', lang); } catch (e) {} applyLang(); }); applyLang();
+
+/* the phones rise once; after that they drift up a little faster than the page */
+requestAnimationFrame(() => document.body.classList.add('go'));
+const hp = $$('.phones img'), mesh = $('mesh');
+function onScroll() { const y = scrollY, h = innerHeight; if (y < h * 1.2 && !reduce) hp.forEach((p, i) => p.style.setProperty('--s', (-y * (.1 + (i % 2 ? .1 : .04))) + 'px')); mesh.style.setProperty('--m', Math.max(.5, 1 - y / h * .5).toFixed(3)); }
+addEventListener('scroll', onScroll, { passive: true }); onScroll(); setTimeout(() => hp.forEach(p => p.style.transition = 'none'), 2200);
+
+/* things appear once; bars fill and count */
+const rise = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); rise.unobserve(e.target);
+  e.target.querySelectorAll('em[data-n]').forEach(m => { const n = +m.dataset.n, t0 = performance.now(); if (reduce) { m.textContent = n; return; } (function f(now) { const p = Math.min(1, (now - t0 - 150) / 1000), q = p < 0 ? 0 : 1 - Math.pow(1 - p, 3); m.textContent = Math.round(n * q); if (p < 1) requestAnimationFrame(f); })(t0); }); }), { threshold: .15 });
+$$('.rise').forEach(e => rise.observe(e));
+
+/* one phone, four screens */
+const fimg = $$('.fph img'), fs = $$('.fs');
+const fo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; fs.forEach((s, k) => s.classList.toggle('on', k === i)); fimg.forEach((m, k) => m.classList.toggle('on', k === i)); }), { rootMargin: '-45% 0px -45% 0px' });
+fs.forEach(s => fo.observe(s)); fs[0].classList.add('on');
+
+/* wireframe to final */
+const cmp = $('cmp'), cr = cmp.querySelector('input'); cr.addEventListener('input', () => cmp.style.setProperty('--x', cr.value + '%'));
+$$('#ctabs button').forEach(b => b.addEventListener('click', () => { $$('#ctabs button').forEach(x => x.classList.toggle('on', x === b)); $('cf').src = `dan/f${b.dataset.k}.webp`; $('cw').src = `dan/w${b.dataset.k}.webp`; }));
+
+/* prototypes play while on screen */
+const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
+$$('video[muted]').forEach(v => vo.observe(v));
+
+/* pencil grade */
+const GR = ["10H", "9H", "8H", "7H", "6H", "5H", "4H", "3H", "2H", "H", "F", "HB", "B", "2B", "3B", "4B", "5B", "6B", "7B", "8B", "9B", "10B", "11B", "12B"], gr = $('grange'); for (let i = 0; i < 24; i++) { const im = new Image(); im.src = `dan/b${String(i).padStart(2, '0')}.webp`; }
+gr.addEventListener('input', () => { $('gimg').src = `dan/b${String(gr.value).padStart(2, '0')}.webp`; $('gname').textContent = GR[gr.value]; });
+
+const pupils = $$('.pupil');
+addEventListener('pointermove', e => pupils.forEach(p => { const r = p.ownerSVGElement.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220); p.setAttribute('cx', (dx / d * 9 * k).toFixed(2)); p.setAttribute('cy', (dy / d * 4.2 * k).toFixed(2)); }), { passive: true });
+</script>
+</body>
+</html>
